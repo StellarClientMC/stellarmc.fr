@@ -1,5 +1,5 @@
 import { stars } from "./stars.js?v=1c12ca37";
-import { player, CAPES } from "./skin3d.js?v=ddba44b8";
+import { player, CAPES } from "./skin3d.js?v=6eff2107";
 document.documentElement.classList.add("js");
 {
 const LANGS = ["fr", "en", "es", "de"];
@@ -57,14 +57,14 @@ p.setCape(b.dataset.pickCape);
 const hero = $("[data-hero]");
 if (hero && !still) {
 const sky = $("[data-hero-sky]", hero), giant = $("[data-giant]", hero), stage = $("[data-stage]", hero);
-let mx = 0, my = 0, cx = 0, cy = 0, sy = 0, on = true;
+let mx = 0, my = 0, cx = 0, cy = 0, sy = 0, on = true, raf = 0;
 addEventListener("pointermove", (e) => {
 mx = e.clientX / innerWidth - .5;
 my = e.clientY / innerHeight - .5;
 }, { passive: true });
-new IntersectionObserver(([e]) => { on = e.isIntersecting; }).observe(hero);
+new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on && !raf) raf = requestAnimationFrame(tick); }).observe(hero);
 const tick = () => {
-requestAnimationFrame(tick);
+raf = on ? requestAnimationFrame(tick) : 0;
 if (!on) return;
 cx += (mx - cx) * .05;
 cy += (my - cy) * .05;
@@ -73,7 +73,7 @@ sky.style.transform = `translate3d(${cx * -26}px, ${cy * -18 + sy * .35}px, 0) s
 giant.style.transform = `translate3d(${cx * -12}px, ${sy * .18}px, 0)`;
 stage.style.transform = `translate3d(${cx * 18}px, ${sy * -.12}px, 0) rotateX(${cy * -6}deg) rotateY(${cx * 8}deg)`;
 };
-requestAnimationFrame(tick);
+raf = requestAnimationFrame(tick);
 }
 const skip = $("[data-skip]");
 if (skip) skip.addEventListener("click", (e) => {
@@ -102,8 +102,11 @@ void name.offsetWidth;
 name.classList.add("swap");
 count.textContent = String(i + 1).padStart(2, "0");
 };
-addEventListener("scroll", show, { passive: true });
-addEventListener("resize", show, { passive: true });
+let near = false, queued = false;
+const later = () => { if (near && !queued) { queued = true; requestAnimationFrame(() => { queued = false; show(); }); } };
+new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near) show(); }, { rootMargin: "50% 0px" }).observe(cine);
+addEventListener("scroll", later, { passive: true });
+addEventListener("resize", later, { passive: true });
 show();
 new IntersectionObserver(([e], o) => {
 if (!e.isIntersecting) return;
@@ -147,6 +150,41 @@ const seen = new IntersectionObserver((list) => {
 for (const e of list) if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); }
 }, { rootMargin: "0px 0px -6% 0px", threshold: .06 });
 $$(".reveal").forEach((r) => seen.observe(r));
+const counted = new IntersectionObserver((list) => {
+for (const e of list) {
+if (!e.isIntersecting) continue;
+counted.unobserve(e.target);
+const el = e.target, to = +el.dataset.count, t0 = performance.now(), len = 1400;
+const step = (now) => {
+const k = Math.min(1, (now - t0) / len);
+el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3)));
+if (k < 1) requestAnimationFrame(step);
+};
+el.textContent = "0";
+requestAnimationFrame(step);
+}
+}, { threshold: .6 });
+if (!still) $$("[data-count]").forEach((b) => counted.observe(b));
+if (matchMedia("(hover: hover)").matches) addEventListener("pointermove", (e) => {
+const card = e.target.closest && e.target.closest(".glow, .glow-all > *");
+if (!card) return;
+const r = card.getBoundingClientRect();
+card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+card.style.setProperty("--my", (e.clientY - r.top) + "px");
+}, { passive: true });
+const tilted = $(".showcase .frame.big");
+if (tilted && !still) {
+let near = false, queued = false;
+const set = () => {
+queued = false;
+const r = tilted.getBoundingClientRect();
+const t = Math.min(1, Math.max(0, (r.top - innerHeight * .25) / (innerHeight * .6)));
+tilted.style.setProperty("--tilt", t.toFixed(3));
+};
+new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near) set(); }, { rootMargin: "200px 0px" }).observe(tilted);
+addEventListener("scroll", () => { if (near && !queued) { queued = true; requestAnimationFrame(set); } }, { passive: true });
+set();
+}
 const copy = $("[data-copy]");
 if (copy) copy.addEventListener("click", async () => {
 try {
@@ -158,3 +196,32 @@ setTimeout(() => { copy.querySelector("span").textContent = said[1]; }, 1800);
 });
 const shopItem = location.hash && document.querySelector(`.shop-item#${CSS.escape(location.hash.slice(1))}`);
 if (shopItem) addEventListener("load", () => shopItem.scrollIntoView({ block: "center", behavior: "instant" }));
+const shopParams = new URLSearchParams(location.search);
+const buyer = (shopParams.get("u") || "").toLowerCase();
+if (/^[0-9a-f]{32}$/.test(buyer)) {
+document.querySelectorAll("a[data-buy]").forEach((a) => {
+const url = new URL(a.href);
+if (url.hostname === "buy.stripe.com") { url.searchParams.set("client_reference_id", buyer); a.href = url.toString(); }
+});
+}
+const thanks = $("[data-thanks]");
+if (thanks && shopParams.has("merci")) thanks.hidden = false;
+const moving = new IntersectionObserver((entries) => {
+for (const e of entries) {
+const fig = e.target;
+const sheet = fig.querySelector(".sheet");
+if (e.isIntersecting && !sheet) {
+const img = new Image();
+img.className = "sheet";
+img.alt = "";
+img.decoding = "async";
+img.onload = () => { if (img.isConnected) fig.classList.add("playing"); };
+img.src = fig.dataset.anim;
+fig.appendChild(img);
+} else if (!e.isIntersecting && sheet) {
+sheet.remove();
+fig.classList.remove("playing");
+}
+}
+}, { rootMargin: "100px" });
+document.querySelectorAll("figure[data-anim]").forEach((f) => moving.observe(f));

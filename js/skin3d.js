@@ -198,9 +198,10 @@ const fx = cape.frames > 1 ? (f % COLS) * cw : 0, fy = cape.frames > 1 ? Math.fl
 for (const s of strips) s.out.style.backgroundPosition = `${-fx}px ${-(fy + s.off)}px`;
 }
 let before = 0, shownFrame = -1;
+let raf = 0;
 function frame(now) {
-requestAnimationFrame(frame);
-if (!visible || !parts) return;
+raf = visible ? requestAnimationFrame(frame) : 0;
+if (!visible || !parts) { before = 0; return; }
 const t = now / 1000;
 const dt = Math.min(.1, (now - (before || now)) / 1000);
 before = now;
@@ -263,11 +264,11 @@ const dx = e.clientX - r.left, dy = e.clientY - (r.top - 22 * S);
 wantYaw = Math.max(-45, Math.min(45, dx / 10));
 wantPitch = Math.max(-25, Math.min(25, -dy / 16));
 }, { passive: true });
-new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(stage);
+new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(frame); }).observe(stage);
 build();
 let width = innerWidth;
 addEventListener("resize", () => { if (innerWidth !== width) { width = innerWidth; build(); } }, { passive: true });
-requestAnimationFrame(frame);
+raf = requestAnimationFrame(frame);
 return {
 pin(t, deg = 180) {
 const was = pinT;

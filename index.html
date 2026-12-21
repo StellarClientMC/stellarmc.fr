@@ -25,9 +25,9 @@
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Stellar Client","alternateName":["StellarClient","Stellar MC","StellarMC"],"url":"https://stellarmc.fr/"},{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Stellar Client","alternateName":"StellarClient","applicationCategory":"GameApplication","operatingSystem":"Windows, macOS, Linux","softwareVersion":"3.10.0","url":"https://stellarmc.fr/","downloadUrl":"https://stellarmc.fr/telecharger","image":"https://stellarmc.fr/shots/m_menu_combat-1600.jpg","description":"Stellar Client : client Minecraft Java 1.21.11 pour Fabric. Plus de FPS, un menu clair, un HUD à placer où tu veux, des ciels animés et des cosmétiques que tout le monde voit. Gratuit.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}]</script>
 <link rel="icon" href="/img/favicon.png">
 <link rel="apple-touch-icon" href="/img/favicon.png">
-<link rel="preload" href="/fonts/dmsans.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=cd86c17a">
-<script type="module" src="/js/app.js?v=e659b290"></script>
+<link rel="preload" href="/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=a81903cd">
+<script type="module" src="/js/app.js?v=29142742"></script>
 </head>
 <body class="home">
 <a class="skip" href="#main">Aller au contenu</a>
@@ -65,17 +65,18 @@
 </section>
 <section class="showcase" id="menu" aria-label="Le menu du client">
 <div class="wrap">
-<div class="frame big reveal"><img class="fade" src="/shots/m_menu_combat-1600.jpg" srcset="/shots/m_menu_combat-800.jpg 800w, /shots/m_menu_combat-1600.jpg 1600w" sizes="(max-width: 1240px) 100vw, 1200px" width="1600" height="762" alt="Le menu de Stellar Client ouvert en jeu, page Combat" loading="lazy" decoding="async"></div>
+<div class="frame big reveal"><img class="fade" src="/shots/m_menu_combat-1600.jpg" srcset="/shots/m_menu_combat-800.jpg 800w, /shots/m_menu_combat-1600.jpg 1600w, /shots/m_menu_combat-2400.jpg 2400w" sizes="(max-width: 1240px) 100vw, 1200px" width="1600" height="941" alt="Le menu de Stellar Client ouvert en jeu, page Combat" loading="lazy" decoding="async"></div>
 <ul class="pills reveal">
 <li><kbd>Shift droit</kbd> pour l'ouvrir</li><li>Recherche</li><li>Favoris</li><li>68 modules</li><li>15 langues</li>
 </ul>
 </div>
 </section>
+<div class="marquee" aria-hidden="true"><div class="mq-track"><ul><li>Zoom</li><li>Freelook</li><li>Hitbox</li><li>Réticule</li><li>Fullbright</li><li>16 ciels animés</li><li>Capes animées</li><li>Ailes</li><li>Auras</li><li>Compagnons</li><li>HUD à placer</li><li>Ta musique en jeu</li><li>Profil FPS</li><li>Chunks instantanés</li><li>Mises à jour signées</li><li>15 langues</li></ul><ul><li>Zoom</li><li>Freelook</li><li>Hitbox</li><li>Réticule</li><li>Fullbright</li><li>16 ciels animés</li><li>Capes animées</li><li>Ailes</li><li>Auras</li><li>Compagnons</li><li>HUD à placer</li><li>Ta musique en jeu</li><li>Profil FPS</li><li>Chunks instantanés</li><li>Mises à jour signées</li><li>15 langues</li></ul></div></div>
 <section class="numbers wrap reveal" aria-label="En chiffres">
-<div><b>68</b><span>modules</span></div>
-<div><b>16</b><span>ciels animés</span></div>
-<div><b>32</b><span>cosmétiques</span></div>
-<div><b>0</b><span>mod à ajouter</span></div>
+<div class="glow"><b data-count="68">68</b><span>modules</span></div>
+<div class="glow"><b data-count="16">16</b><span>ciels animés</span></div>
+<div class="glow"><b data-count="38">38</b><span>cosmétiques</span></div>
+<div class="glow"><b>0</b><span>mod à ajouter</span></div>
 </section>
 <section class="sec" id="dedans">
 <div class="wrap">
@@ -88,27 +89,27 @@
 <button type="button" role="tab" id="tab-combat" aria-controls="pane-combat" aria-selected="true" tabindex="0" data-tab="combat">Combat</button><button type="button" role="tab" id="tab-visuels" aria-controls="pane-visuels" aria-selected="false" tabindex="-1" data-tab="visuels">Visuels</button><button type="button" role="tab" id="tab-monde" aria-controls="pane-monde" aria-selected="false" tabindex="-1" data-tab="monde">Monde</button><button type="button" role="tab" id="tab-hud" aria-controls="pane-hud" aria-selected="false" tabindex="-1" data-tab="hud">HUD</button><button type="button" role="tab" id="tab-editeur" aria-controls="pane-editeur" aria-selected="false" tabindex="-1" data-tab="editeur">Éditeur</button><button type="button" role="tab" id="tab-perf" aria-controls="pane-perf" aria-selected="false" tabindex="-1" data-tab="perf">Performance</button>
 </div>
 <div class="pane" role="tabpanel" id="pane-combat" aria-labelledby="tab-combat" data-pane="combat">
-<div class="frame"><img class="fade" src="/shots/m_menu_combat-1600.jpg" srcset="/shots/m_menu_combat-800.jpg 800w, /shots/m_menu_combat-1600.jpg 1600w" sizes="(max-width: 1000px) 100vw, 820px" width="1600" height="762" alt="Combat : capture en jeu" loading="lazy" decoding="async"></div>
+<div class="frame"><img class="fade" src="/shots/m_menu_combat-1600.jpg" srcset="/shots/m_menu_combat-800.jpg 800w, /shots/m_menu_combat-1600.jpg 1600w, /shots/m_menu_combat-2400.jpg 2400w" sizes="(max-width: 1000px) 100vw, 820px" width="1600" height="941" alt="Combat : capture en jeu" loading="lazy" decoding="async"></div>
 <div class="pane-txt"><h3>Combat</h3><p>Zoom, réticule, freelook, hitbox, alertes de vie et d&#39;armure, sons et particules de coups.</p></div>
 </div>
 <div class="pane" role="tabpanel" id="pane-visuels" aria-labelledby="tab-visuels" data-pane="visuels" hidden>
-<div class="frame"><img class="fade" src="/shots/m_menu_visuels-1600.jpg" srcset="/shots/m_menu_visuels-800.jpg 800w, /shots/m_menu_visuels-1600.jpg 1600w" sizes="(max-width: 1000px) 100vw, 820px" width="1600" height="762" alt="Visuels : capture en jeu" loading="lazy" decoding="async"></div>
+<div class="frame"><img class="fade" src="/shots/m_menu_visuels-1600.jpg" srcset="/shots/m_menu_visuels-800.jpg 800w, /shots/m_menu_visuels-1600.jpg 1600w, /shots/m_menu_visuels-2400.jpg 2400w" sizes="(max-width: 1000px) 100vw, 820px" width="1600" height="941" alt="Visuels : capture en jeu" loading="lazy" decoding="async"></div>
 <div class="pane-txt"><h3>Visuels</h3><p>Champ de vision, caméra cinéma, contour de bloc, sans nuages, sans vignette, et ton pseudo visible en troisième personne.</p></div>
 </div>
 <div class="pane" role="tabpanel" id="pane-monde" aria-labelledby="tab-monde" data-pane="monde" hidden>
-<div class="frame"><img class="fade" src="/shots/m_menu_monde-1600.jpg" srcset="/shots/m_menu_monde-800.jpg 800w, /shots/m_menu_monde-1600.jpg 1600w" sizes="(max-width: 1000px) 100vw, 820px" width="1600" height="762" alt="Monde : capture en jeu" loading="lazy" decoding="async"></div>
+<div class="frame"><img class="fade" src="/shots/m_menu_monde-1600.jpg" srcset="/shots/m_menu_monde-800.jpg 800w, /shots/m_menu_monde-1600.jpg 1600w, /shots/m_menu_monde-2400.jpg 2400w" sizes="(max-width: 1000px) 100vw, 820px" width="1600" height="941" alt="Monde : capture en jeu" loading="lazy" decoding="async"></div>
 <div class="pane-txt"><h3>Monde</h3><p>16 ciels animés, l&#39;heure et la météo de ton choix, et des particules d&#39;ambiance.</p></div>
 </div>
 <div class="pane" role="tabpanel" id="pane-hud" aria-labelledby="tab-hud" data-pane="hud" hidden>
-<div class="frame"><img class="fade" src="/shots/m_hud-1600.jpg" srcset="/shots/m_hud-800.jpg 800w, /shots/m_hud-1600.jpg 1600w" sizes="(max-width: 1000px) 100vw, 820px" width="1600" height="841" alt="HUD : capture en jeu" loading="lazy" decoding="async"></div>
+<div class="frame"><img class="fade" src="/shots/m_hud-1600.jpg" srcset="/shots/m_hud-800.jpg 800w, /shots/m_hud-1600.jpg 1600w, /shots/m_hud-2400.jpg 2400w" sizes="(max-width: 1000px) 100vw, 820px" width="1600" height="900" alt="HUD : capture en jeu" loading="lazy" decoding="async"></div>
 <div class="pane-txt"><h3>HUD</h3><p>FPS, CPS, ping, coordonnées, armure, effets, touches, cible, horloge, combo, portée.</p></div>
 </div>
 <div class="pane" role="tabpanel" id="pane-editeur" aria-labelledby="tab-editeur" data-pane="editeur" hidden>
-<div class="frame"><img class="fade" src="/shots/m_hud_editor-1600.jpg" srcset="/shots/m_hud_editor-800.jpg 800w, /shots/m_hud_editor-1600.jpg 1600w" sizes="(max-width: 1000px) 100vw, 820px" width="1600" height="841" alt="Éditeur : capture en jeu" loading="lazy" decoding="async"></div>
+<div class="frame"><img class="fade" src="/shots/m_hud_editor-1600.jpg" srcset="/shots/m_hud_editor-800.jpg 800w, /shots/m_hud_editor-1600.jpg 1600w, /shots/m_hud_editor-2400.jpg 2400w" sizes="(max-width: 1000px) 100vw, 820px" width="1600" height="900" alt="Éditeur : capture en jeu" loading="lazy" decoding="async"></div>
 <div class="pane-txt"><h3>Éditeur du HUD</h3><p>Chaque élément du HUD se déplace à la souris et se règle : taille, couleurs, fond.</p></div>
 </div>
 <div class="pane" role="tabpanel" id="pane-perf" aria-labelledby="tab-perf" data-pane="perf" hidden>
-<div class="frame"><img class="fade" src="/shots/m_menu_perf-1600.jpg" srcset="/shots/m_menu_perf-800.jpg 800w, /shots/m_menu_perf-1600.jpg 1600w" sizes="(max-width: 1000px) 100vw, 820px" width="1600" height="762" alt="Performance : capture en jeu" loading="lazy" decoding="async"></div>
+<div class="frame"><img class="fade" src="/shots/m_menu_perf-1600.jpg" srcset="/shots/m_menu_perf-800.jpg 800w, /shots/m_menu_perf-1600.jpg 1600w, /shots/m_menu_perf-2400.jpg 2400w" sizes="(max-width: 1000px) 100vw, 820px" width="1600" height="941" alt="Performance : capture en jeu" loading="lazy" decoding="async"></div>
 <div class="pane-txt"><h3>Performance</h3><p>Profil FPS, profil pour petits PC, distance adaptative, limiteur de particules, chunks instantanés.</p></div>
 </div>
 </div>
@@ -196,7 +197,7 @@
 <li><a class="mod" href="https://modrinth.com/mod/wavey-capes" target="_blank" rel="noopener noreferrer" aria-label="Wavey Capes sur Modrinth"><img class="mod-ico" src="https://cdn.modrinth.com/data/kYuIpRLv/a51c297bdaf9685a23cc9994372fa8d45852b98b_96.webp" width="48" height="48" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><div><b>Wavey Capes</b><small>Des capes qui flottent au vent et suivent tes mouvements.</small></div><span class="tag">Compatible</span></a></li><li><a class="mod" href="https://modrinth.com/mod/entityculling" target="_blank" rel="noopener noreferrer" aria-label="Entity Culling sur Modrinth"><img class="mod-ico" src="https://cdn.modrinth.com/data/NNAgCjsB/7873452d6cede4daed12da3d7d8c193ab88b4fd6_96.webp" width="48" height="48" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><div><b>Entity Culling</b><small>Ne dessine pas les entités cachées derrière les murs.</small></div><span class="tag">Compatible</span></a></li><li><a class="mod" href="https://modrinth.com/mod/dynamic-fps" target="_blank" rel="noopener noreferrer" aria-label="Dynamic FPS sur Modrinth"><img class="mod-ico" src="https://cdn.modrinth.com/data/LQ3K71Q1/5056368d0d87c1a9f3efead0cb48ab39a4ea87bf_96.webp" width="48" height="48" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><div><b>Dynamic FPS</b><small>Le jeu se met au repos quand tu n&#39;es pas dessus.</small></div><span class="tag">Compatible</span></a></li><li><a class="mod" href="https://modrinth.com/mod/combat-hitboxes" target="_blank" rel="noopener noreferrer" aria-label="Combat Hitboxes sur Modrinth"><img class="mod-ico" src="https://cdn.modrinth.com/data/geGZinIB/d16beae91335e12af2962e53da6e8fa0dc8fee49.png" width="48" height="48" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><div><b>Combat Hitboxes</b><small>Les hitbox de combat, propres et lisibles.</small></div><span class="tag">Compatible</span></a></li>
 </ul>
 </div>
-<ul class="perks reveal">
+<ul class="perks glow-all reveal">
 <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><b>Ta musique en jeu</b><span>Ce que tu écoutes sur Spotify, Deezer ou YouTube s'affiche dans le HUD.</span></li>
 <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v6c0 4.5 3 7.7 7 9 4-1.3 7-4.5 7-9V6z"/><path d="m9 12 2 2 4-4"/></svg><b>Mis à jour tout seul</b><span>Chaque mise à jour est signée et vérifiée avant d'être installée.</span></li>
 <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><b>Fait pour les serveurs</b><span>Aucune triche : rien qui donne un avantage interdit.</span></li>
@@ -211,24 +212,38 @@
 <a class="link" href="/nouveautes">Tout le journal <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-5-5m5 5-5 5"/></svg></a>
 </header>
 <div class="news">
-<a class="news-card reveal" href="/nouveautes#v3.10.0">
+<a class="news-card glow reveal" href="/nouveautes#v3.10.0">
 <p class="rel-meta"><b>3.10.0</b><time datetime="2026-12-20">20 décembre 2026</time><span class="tag">Dernière</span></p>
 <h3>Stellar Client 3.1</h3>
 <p>Le client s&#39;appelle désormais Stellar Client, avec un nouveau logo.</p>
 <span class="more">+5 autres changements <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-5-5m5 5-5 5"/></svg></span>
 </a>
-<a class="news-card reveal" href="/nouveautes#v3.9.30">
+<a class="news-card glow reveal" href="/nouveautes#v3.9.30">
 <p class="rel-meta"><b>3.9.30</b><time datetime="2026-12-20">20 décembre 2026</time></p>
 <h3>Ressenti caméra</h3>
 <p>Nouveau module Ressenti caméra : directe pour le PvP, ou fluide avec une douceur réglable.</p>
 <span class="more">+2 autres changements <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-5-5m5 5-5 5"/></svg></span>
 </a>
-<a class="news-card reveal" href="/nouveautes#v3.9.29">
+<a class="news-card glow reveal" href="/nouveautes#v3.9.29">
 <p class="rel-meta"><b>3.9.29</b><time datetime="2026-12-20">20 décembre 2026</time></p>
 <h3>Capes en haute résolution</h3>
 <p>Les capes animées s&#39;affichent en pleine résolution en jeu.</p>
 <span class="more">Lire <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-5-5m5 5-5 5"/></svg></span>
 </a>
+</div>
+</div>
+</section>
+<section class="sec maker" id="createur">
+<div class="wrap">
+<div class="maker-card glow reveal">
+<div class="maker-face" data-stage><div class="player" data-player data-cape="trou_noir" data-yaw="-26" data-spin="0" data-island="" data-fit="27" role="img" aria-label="Le skin de Xeri0on en 3D"></div></div>
+<div class="maker-txt">
+<p class="kicker">Le mot du créateur</p>
+<h2 class="h2">Fait par un joueur, <span class="soft">pour les joueurs.</span></h2>
+<p>Salut, moi c'est Xerion. Stellar Client, c'est mon projet : le menu, les ciels, les capes, et même ce site. Je voulais un client rapide et propre, qui ne ressemble à aucun autre.</p>
+<p>Chaque mise à jour est testée en jeu avant de sortir. Une idée ou un souci ? La page Aide est là pour ça.</p>
+<p class="sign">Xerion</p>
+</div>
 </div>
 </div>
 </section>
