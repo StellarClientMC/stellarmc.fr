@@ -168,3 +168,22 @@ if (url.hostname === "buy.stripe.com") { url.searchParams.set("client_reference_
 }
 const thanks = $("[data-thanks]");
 if (thanks && shopParams.has("merci")) thanks.hidden = false;
+const moving = new IntersectionObserver((entries) => {
+for (const e of entries) {
+const fig = e.target;
+const sheet = fig.querySelector(".sheet");
+if (e.isIntersecting && !sheet) {
+const img = new Image();
+img.className = "sheet";
+img.alt = "";
+img.decoding = "async";
+img.onload = () => { if (img.isConnected) fig.classList.add("playing"); };
+img.src = fig.dataset.anim;
+fig.appendChild(img);
+} else if (!e.isIntersecting && sheet) {
+sheet.remove();
+fig.classList.remove("playing");
+}
+}
+}, { rootMargin: "100px" });
+document.querySelectorAll("figure[data-anim]").forEach((f) => moving.observe(f));
