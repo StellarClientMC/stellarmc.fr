@@ -1,4 +1,4 @@
-import { turns } from "./turn.js?v=996d2d39";
+import { turns } from "./turn.js?v=f3827c11";
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const API = "/api/shop/";
@@ -24,7 +24,7 @@ return { s: r.status, j };
 const cards = $$("[data-item]");
 const card = (id) => cards.find((c) => c.dataset.item === id);
 const nameOf = (id) => { const c = card(id); return c ? $(".sitem-txt b", c).textContent : id; };
-const turnOf = (id) => { const c = card(id); const t = c && $("[data-turn]", c); return t ? t.dataset.turn : ""; };
+const turnOf = (id) => { const c = card(id); const t = c && $("[data-film] img, .r3d img", c); return t ? t.currentSrc || t.src : ""; };
 const priceOf = (id) => (state.items[id] ? state.items[id].price : Number(($("[data-price]", card(id) || document) || {}).textContent?.replace(/\s/g, "")) || 0);
 function paintCards() {
 const owned = new Set(state.me ? state.me.owned : []);
@@ -53,7 +53,7 @@ if (!state.deals.length) return;
 list.replaceChildren(...state.deals.map((id) => card(id)).filter(Boolean).map((c) => {
 const copy = c.cloneNode(true);
 copy.removeAttribute("id");
-$$("[data-turn]", copy).forEach((t) => { delete t.dataset.live; t.classList.remove("on"); t.style.backgroundImage = ""; });
+$$("[data-film]", copy).forEach((t) => { delete t.dataset.live; t.classList.remove("on", "turning"); $$("video", t).forEach((v) => v.remove()); });
 return copy;
 }));
 box.hidden = false;
@@ -82,7 +82,7 @@ const list = $("[data-cart-list]");
 list.replaceChildren(...cart.map((id) => {
 const li = document.createElement("li");
 const pic = document.createElement("span"); pic.className = "cart-pic";
-if (turnOf(id)) pic.style.backgroundImage = `url("${turnOf(id)}")`;
+if (turnOf(id)) { pic.style.backgroundImage = `url("${turnOf(id)}")`; pic.style.backgroundSize = "cover"; }
 const n = document.createElement("b"); n.textContent = nameOf(id);
 const p = document.createElement("span"); p.className = "cart-price"; p.textContent = nf(priceOf(id));
 const x = document.createElement("button"); x.type = "button"; x.className = "link small"; x.textContent = t("remove");
@@ -108,13 +108,14 @@ function fly(button) {
 const fab = $("[data-cart-open]");
 const bump = () => { fab.classList.remove("bump"); void fab.offsetWidth; fab.classList.add("bump"); };
 const host = button.closest("[data-item]");
-const pic = host && $("[data-turn], .r3d", host);
+const pic = host && $("[data-film], .r3d", host);
 if (!pic || matchMedia("(prefers-reduced-motion: reduce)").matches) return bump();
 const a = pic.getBoundingClientRect(), b = fab.getBoundingClientRect();
 const ghost = pic.cloneNode(true);
 ghost.className = pic.className + " flying";
-ghost.removeAttribute("data-turn");
-Object.assign(ghost.style, { left: a.left + "px", top: a.top + "px", width: a.width + "px", height: a.height + "px", backgroundPosition: getComputedStyle(pic).backgroundPosition });
+ghost.removeAttribute("data-film");
+$$("video", ghost).forEach((v) => v.remove());
+Object.assign(ghost.style, { left: a.left + "px", top: a.top + "px", width: a.width + "px", height: a.height + "px" });
 document.body.appendChild(ghost);
 const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
 ghost.animate([

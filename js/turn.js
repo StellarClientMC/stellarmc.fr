@@ -1,36 +1,57 @@
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const io = new IntersectionObserver((list) => {
-for (const e of list) {
-if (!e.isIntersecting) continue;
-const el = e.target;
-const img = new Image();
-img.onload = () => { el.style.backgroundImage = `url("${el.dataset.turn}")`; el.classList.add("on"); };
-img.src = el.dataset.turn;
-io.unobserve(el);
+function video(src) {
+const v = document.createElement("video");
+v.muted = true;
+v.loop = true;
+v.playsInline = true;
+v.setAttribute("muted", "");
+v.setAttribute("playsinline", "");
+v.preload = "auto";
+v.src = src;
+return v;
 }
-}, { rootMargin: "400px 0px" });
+const near = new IntersectionObserver((list) => {
+for (const e of list) {
+const el = e.target, s = el._film;
+if (!s) continue;
+if (e.isIntersecting) {
+if (!s.idle) {
+s.idle = video(el.dataset.film);
+s.idle.className = "idle";
+s.idle.addEventListener("playing", () => el.classList.add("on"), { once: true });
+el.appendChild(s.idle);
+}
+if (!still && !s.hover) s.idle.play().catch(() => {});
+} else if (s.idle) {
+s.idle.pause();
+if (s.spin) s.spin.pause();
+}
+}
+}, { rootMargin: "200px 0px" });
 export function turns(root = document) {
-for (const el of root.querySelectorAll("[data-turn]")) {
+for (const el of root.querySelectorAll("[data-film]")) {
 if (el.dataset.live) continue;
 el.dataset.live = "1";
-const n = +el.dataset.frames || 13, mid = (n - 1) / 2;
-let at = mid, want = mid, raf = 0;
-const show = () => { el.style.backgroundPosition = `${(Math.round(at) / (n - 1)) * 100}% 0`; };
-const step = () => {
-at += (want - at) * 0.2;
-if (Math.abs(want - at) < 0.04) { at = want; raf = 0; } else raf = requestAnimationFrame(step);
-show();
-};
-const go = (w) => { want = w; if (!raf) raf = requestAnimationFrame(step); };
-const host = el.closest("[data-item], .citem, .turn-host") || el;
-if (!still) {
-host.addEventListener("pointermove", (e) => {
-const r = el.getBoundingClientRect();
-go(Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * (n - 1));
-});
-host.addEventListener("pointerleave", () => go(mid));
+const s = (el._film = { idle: null, spin: null, hover: false });
+const host = el.closest("[data-item], .citem") || el;
+if (!still && el.dataset.spin) {
+host.addEventListener("pointerenter", () => {
+s.hover = true;
+if (!s.spin) {
+s.spin = video(el.dataset.spin);
+s.spin.className = "spin";
+el.appendChild(s.spin);
 }
-show();
-io.observe(el);
+s.spin.currentTime = 0;
+s.spin.play().then(() => { if (s.hover) el.classList.add("turning"); }).catch(() => {});
+});
+host.addEventListener("pointerleave", () => {
+s.hover = false;
+el.classList.remove("turning");
+if (s.idle) s.idle.play().catch(() => {});
+setTimeout(() => { if (!s.hover && s.spin) s.spin.pause(); }, 300);
+});
+}
+near.observe(el);
 }
 }

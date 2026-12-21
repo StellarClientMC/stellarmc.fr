@@ -1,6 +1,6 @@
 import { stars } from "./stars.js?v=1c12ca37";
 import { player, CAPES } from "./skin3d.js?v=6c878b09";
-import { turns } from "./turn.js?v=996d2d39";
+import { turns } from "./turn.js?v=f3827c11";
 document.documentElement.classList.add("js");
 {
 const LANGS = ["fr", "en", "es", "de"];
@@ -197,7 +197,7 @@ setTimeout(() => { copy.querySelector("span").textContent = said[1]; }, 1800);
 } catch {   }
 });
 turns();
-if ($("[data-shop]")) import("./shop.js?v=087cb490");
+if ($("[data-shop]")) import("./shop.js?v=05aeae5c");
 const moving = new IntersectionObserver((entries) => {
 for (const e of entries) {
 const fig = e.target;
