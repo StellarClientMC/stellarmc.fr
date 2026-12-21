@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="face" cx="38%" cy="32%" r="75%">
+      <stop offset="0" stop-color="#fff6cf"/>
+      <stop offset=".45" stop-color="#f7c95a"/>
+      <stop offset="1" stop-color="#c47f17"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe9a6"/>
+      <stop offset=".5" stop-color="#d9962a"/>
+      <stop offset="1" stop-color="#8a5209"/>
+    </linearGradient>
+    <linearGradient id="star" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".6" stop-color="#fff0b5"/>
+      <stop offset="1" stop-color="#ffd25e"/>
+    </linearGradient>
+    <linearGradient id="orbit" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8f5cff" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#b48cff"/>
+      <stop offset="1" stop-color="#5fd4ff" stop-opacity=".2"/>
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="30" fill="url(#rim)"/>
+  <circle cx="32" cy="32" r="30" fill="none" stroke="#6b3f05" stroke-opacity=".5" stroke-width="1"/>
+  <circle cx="32" cy="32" r="24.5" fill="url(#face)"/>
+  <circle cx="32" cy="32" r="24.5" fill="none" stroke="#8a5209" stroke-opacity=".45" stroke-width="1.4"/>
+  <circle cx="32" cy="32" r="21.5" fill="none" stroke="#fff3c4" stroke-opacity=".5" stroke-width=".8" stroke-dasharray="1.2 2.6"/>
+  <ellipse cx="32" cy="33" rx="19" ry="6.5" fill="none" stroke="url(#orbit)" stroke-width="2.4" transform="rotate(-24 32 33)"/>
+  <path d="M32 12.5c1.6 10.6 5 15.2 17.5 19.5C37 36.3 33.6 40.9 32 51.5 30.4 40.9 27 36.3 14.5 32 27 27.7 30.4 23.1 32 12.5z" fill="url(#star)" stroke="#a8670f" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M32 18c1 6.4 3.1 9.3 10.4 12.2" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.1" stroke-linecap="round"/>
+  <circle cx="45.5" cy="20" r="1.6" fill="#fff"/>
+  <ellipse cx="22" cy="17" rx="9" ry="4.5" fill="#fff" fill-opacity=".28" transform="rotate(-32 22 17)"/>
+</svg>
