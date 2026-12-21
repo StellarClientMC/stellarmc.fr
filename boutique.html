@@ -25,7 +25,7 @@
 <link rel="icon" href="/img/favicon.png">
 <link rel="apple-touch-icon" href="/img/favicon.png">
 <link rel="preload" href="/fonts/dmsans.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=43dab5ff">
+<link rel="stylesheet" href="/css/site.css?v=fd397212">
 <script type="module" src="/js/app.js?v=b0e0c4f9"></script>
 </head>
 <body class="page">
@@ -55,7 +55,7 @@
 </section>
 <section class="wrap sec">
 <p class="shop-thanks" data-thanks hidden>Merci ! Ton cosmétique arrive dans le client dans quelques secondes.</p>
-<nav class="shop-nav reveal" aria-label="Catégories"><a href="#packs">Packs</a><a href="#cat-capes">Capes animées</a><a href="#cat-wings">Ailes</a><a href="#cat-hats">Chapeaux</a><a href="#cat-auras">Auras</a><a href="#cat-pets">Compagnons</a></nav>
+<nav class="shop-nav reveal" aria-label="Catégories"><a href="#packs">Packs</a><a href="#cat-capes">Capes</a><a href="#cat-wings">Ailes</a><a href="#cat-hats">Chapeaux</a><a href="#cat-auras">Auras</a><a href="#cat-pets">Compagnons</a></nav>
 <h2 class="h3 first reveal" id="packs">Packs</h2>
 <p class="muted reveal">Plusieurs cosmétiques d'un coup, moins cher qu'à l'unité.</p>
 <ul class="packs">
@@ -110,49 +110,85 @@
 </div>
 </li>
 </ul>
-<h2 class="h3 reveal" id="cat-capes">Capes animées</h2>
+<h2 class="h3 reveal" id="cat-capes">Capes</h2>
 <ul class="cgrid reveal">
 <li class="citem shop-item" id="cape-trou_noir">
 <span class="shop-badge">Nouveau</span>
-<figure class="r3d r3d-cape"><img src="/shop/cape-trou_noir.png" width="440" height="440" alt="Trou noir" loading="lazy" decoding="async"></figure>
+<figure class="r3d r3d-cape spin"><img src="/shop/anim/cape-trou_noir.jpg" width="6144" height="256" alt="Trou noir" loading="lazy" decoding="async"></figure>
 <div class="ctext"><b>Trou noir</b><span class="tag price">4,99 €</span><small>Un trou noir et son disque de lumière. Animée.</small></div>
 <div class="shop-buy"><a class="btn solid small" href="https://buy.stripe.com/6oUfZjenYaRobJT5Zzd7q0s" rel="noopener" data-buy>Acheter</a></div>
 </li>
 <li class="citem shop-item" id="cape-noel">
-<figure class="r3d r3d-cape"><img src="/shop/cape-noel.png" width="440" height="440" alt="Cape de Noël" loading="lazy" decoding="async"></figure>
+<figure class="r3d r3d-cape spin"><img src="/shop/anim/cape-noel.jpg" width="6144" height="256" alt="Cape de Noël" loading="lazy" decoding="async"></figure>
 <div class="ctext"><b>Cape de Noël</b><span class="tag price">4,99 €</span><small>Une étoile, une guirlande et de la neige. Animée.</small></div>
 <div class="shop-buy"><a class="btn solid small" href="https://buy.stripe.com/bJe9AV0x8e3AbJT9bLd7q0t" rel="noopener" data-buy>Acheter</a></div>
 </li>
 <li class="citem shop-item" id="cape-sakura">
-<figure class="r3d r3d-cape"><img src="/shop/cape-sakura.png" width="440" height="440" alt="Sakura" loading="lazy" decoding="async"></figure>
+<figure class="r3d r3d-cape spin"><img src="/shop/anim/cape-sakura.jpg" width="6144" height="256" alt="Sakura" loading="lazy" decoding="async"></figure>
 <div class="ctext"><b>Sakura</b><span class="tag price">4,99 €</span><small>Une branche de cerisier et ses pétales. Animée.</small></div>
 <div class="shop-buy"><a class="btn solid small" href="https://buy.stripe.com/bJecN74No9NkbJT0Ffd7q0u" rel="noopener" data-buy>Acheter</a></div>
 </li>
 <li class="citem shop-item" id="cape-matrice">
-<figure class="r3d r3d-cape"><img src="/shop/cape-matrice.png" width="440" height="440" alt="Matrice" loading="lazy" decoding="async"></figure>
+<figure class="r3d r3d-cape spin"><img src="/shop/anim/cape-matrice.jpg" width="6144" height="256" alt="Matrice" loading="lazy" decoding="async"></figure>
 <div class="ctext"><b>Matrice</b><span class="tag price">4,99 €</span><small>Une pluie de code vert. Animée.</small></div>
 <div class="shop-buy"><a class="btn solid small" href="https://buy.stripe.com/00wbJ3fs2gbI6pzfA9d7q0v" rel="noopener" data-buy>Acheter</a></div>
+</li>
+<li class="citem shop-item" id="cape-chat_cool">
+<span class="shop-badge">Nouveau</span>
+<figure class="r3d r3d-cape spin"><img src="/shop/anim/cape-chat_cool.jpg" width="6144" height="256" alt="Chat cool" loading="lazy" decoding="async"></figure>
+<div class="ctext"><b>Chat cool</b><small>Un chat avec des lunettes de soleil.</small></div>
+<div class="shop-buy"><span class="btn line small off" aria-disabled="true">Bientôt</span></div>
+</li>
+<li class="citem shop-item" id="cape-chat_japonais">
+<span class="shop-badge">Nouveau</span>
+<figure class="r3d r3d-cape spin"><img src="/shop/anim/cape-chat_japonais.jpg" width="6144" height="256" alt="Chat japonais" loading="lazy" decoding="async"></figure>
+<div class="ctext"><b>Chat japonais</b><small>Un chat à la japonaise.</small></div>
+<div class="shop-buy"><span class="btn line small off" aria-disabled="true">Bientôt</span></div>
+</li>
+<li class="citem shop-item" id="cape-chat_langue">
+<span class="shop-badge">Nouveau</span>
+<figure class="r3d r3d-cape spin"><img src="/shop/anim/cape-chat_langue.jpg" width="6144" height="256" alt="Chat langue" loading="lazy" decoding="async"></figure>
+<div class="ctext"><b>Chat langue</b><small>Un chat qui tire la langue.</small></div>
+<div class="shop-buy"><span class="btn line small off" aria-disabled="true">Bientôt</span></div>
+</li>
+<li class="citem shop-item" id="cape-katana">
+<span class="shop-badge">Nouveau</span>
+<figure class="r3d r3d-cape spin"><img src="/shop/anim/cape-katana.jpg" width="6144" height="256" alt="Katana" loading="lazy" decoding="async"></figure>
+<div class="ctext"><b>Katana</b><small>Un katana sur fond sombre.</small></div>
+<div class="shop-buy"><span class="btn line small off" aria-disabled="true">Bientôt</span></div>
+</li>
+<li class="citem shop-item" id="cape-nuit_de_cerisiers">
+<span class="shop-badge">Nouveau</span>
+<figure class="r3d r3d-cape spin"><img src="/shop/anim/cape-nuit_de_cerisiers.jpg" width="6144" height="256" alt="Nuit de cerisiers" loading="lazy" decoding="async"></figure>
+<div class="ctext"><b>Nuit de cerisiers</b><small>Des cerisiers en fleurs, la nuit.</small></div>
+<div class="shop-buy"><span class="btn line small off" aria-disabled="true">Bientôt</span></div>
+</li>
+<li class="citem shop-item" id="cape-papillon">
+<span class="shop-badge">Nouveau</span>
+<figure class="r3d r3d-cape spin"><img src="/shop/anim/cape-papillon.jpg" width="6144" height="256" alt="Papillon" loading="lazy" decoding="async"></figure>
+<div class="ctext"><b>Papillon</b><small>Un papillon de lumière.</small></div>
+<div class="shop-buy"><span class="btn line small off" aria-disabled="true">Bientôt</span></div>
 </li>
 </ul>
 <h2 class="h3 reveal" id="cat-wings">Ailes</h2>
 <ul class="cgrid reveal">
 <li class="citem shop-item" id="wings-angel">
-<figure class="r3d r3d-wings"><img src="/shop/wings-angel.png" width="440" height="440" alt="Ange" loading="lazy" decoding="async"></figure>
+<figure class="r3d r3d-wings spin"><img src="/shop/anim/wings-angel.jpg" width="6144" height="256" alt="Ange" loading="lazy" decoding="async"></figure>
 <div class="ctext"><b>Ange</b><span class="tag price">4,99 €</span><small>Plumes blanches qui brillent.</small></div>
 <div class="shop-buy"><a class="btn solid small" href="https://buy.stripe.com/9B63cx3Jk5x415fds1d7q0w" rel="noopener" data-buy>Acheter</a></div>
 </li>
 <li class="citem shop-item" id="wings-demon">
-<figure class="r3d r3d-wings"><img src="/shop/wings-demon.png" width="440" height="440" alt="Démon" loading="lazy" decoding="async"></figure>
+<figure class="r3d r3d-wings spin"><img src="/shop/anim/wings-demon.jpg" width="6144" height="256" alt="Démon" loading="lazy" decoding="async"></figure>
 <div class="ctext"><b>Démon</b><span class="tag price">4,99 €</span><small>Ailes noires, bords de feu.</small></div>
 <div class="shop-buy"><a class="btn solid small" href="https://buy.stripe.com/aFa8wR5Rse3A3dnew5d7q0x" rel="noopener" data-buy>Acheter</a></div>
 </li>
 <li class="citem shop-item" id="wings-butterfly">
-<figure class="r3d r3d-wings"><img src="/shop/wings-butterfly.png" width="440" height="440" alt="Papillon" loading="lazy" decoding="async"></figure>
+<figure class="r3d r3d-wings spin"><img src="/shop/anim/wings-butterfly.jpg" width="6144" height="256" alt="Papillon" loading="lazy" decoding="async"></figure>
 <div class="ctext"><b>Papillon</b><span class="tag price">4,99 €</span><small>Ailes de lumière colorées.</small></div>
 <div class="shop-buy"><a class="btn solid small" href="https://buy.stripe.com/aFaeVf3Jk0cKbJTcnXd7q0y" rel="noopener" data-buy>Acheter</a></div>
 </li>
 <li class="citem shop-item" id="wings-neon">
-<figure class="r3d r3d-wings"><img src="/shop/wings-neon.png" width="440" height="440" alt="Néon" loading="lazy" decoding="async"></figure>
+<figure class="r3d r3d-wings spin"><img src="/shop/anim/wings-neon.jpg" width="6144" height="256" alt="Néon" loading="lazy" decoding="async"></figure>
 <div class="ctext"><b>Néon</b><span class="tag price">4,99 €</span><small>Des lignes de lumière qui changent de couleur.</small></div>
 <div class="shop-buy"><a class="btn solid small" href="https://buy.stripe.com/28EcN73JkaRo01bbjTd7q0z" rel="noopener" data-buy>Acheter</a></div>
 </li>
@@ -160,17 +196,17 @@
 <h2 class="h3 reveal" id="cat-hats">Chapeaux</h2>
 <ul class="cgrid reveal">
 <li class="citem shop-item" id="hat-halo">
-<figure class="r3d r3d-hat"><img src="/shop/hat-halo.png" width="440" height="440" alt="Auréole" loading="lazy" decoding="async"></figure>
+<figure class="r3d r3d-hat spin"><img src="/shop/anim/hat-halo.jpg" width="6144" height="256" alt="Auréole" loading="lazy" decoding="async"></figure>
 <div class="ctext"><b>Auréole</b><span class="tag price">3,99 €</span><small>Un anneau de néon.</small></div>
 <div class="shop-buy"><a class="btn solid small" href="https://buy.stripe.com/7sYdRbenY1gO15fbjTd7q0A" rel="noopener" data-buy>Acheter</a></div>
 </li>
 <li class="citem shop-item" id="hat-crown">
-<figure class="r3d r3d-hat"><img src="/shop/hat-crown.png" width="440" height="440" alt="Couronne" loading="lazy" decoding="async"></figure>
+<figure class="r3d r3d-hat spin"><img src="/shop/anim/hat-crown.jpg" width="6144" height="256" alt="Couronne" loading="lazy" decoding="async"></figure>
 <div class="ctext"><b>Couronne</b><span class="tag price">3,99 €</span><small>Or et pierres précieuses.</small></div>
 <div class="shop-buy"><a class="btn solid small" href="https://buy.stripe.com/cNi14p1Bc1gO4hrfA9d7q0B" rel="noopener" data-buy>Acheter</a></div>
 </li>
 <li class="citem shop-item" id="hat-cat_ears">
-<figure class="r3d r3d-hat"><img src="/shop/hat-cat_ears.png" width="440" height="440" alt="Oreilles de chat" loading="lazy" decoding="async"></figure>
+<figure class="r3d r3d-hat spin"><img src="/shop/anim/hat-cat_ears.jpg" width="6144" height="256" alt="Oreilles de chat" loading="lazy" decoding="async"></figure>
 <div class="ctext"><b>Oreilles de chat</b><span class="tag price">3,99 €</span><small>Des oreilles de chat en néon.</small></div>
 <div class="shop-buy"><a class="btn solid small" href="https://buy.stripe.com/00wfZj1Bc2kSdS1ds1d7q0C" rel="noopener" data-buy>Acheter</a></div>
 </li>
@@ -178,42 +214,42 @@
 <h2 class="h3 reveal" id="cat-auras">Auras</h2>
 <ul class="cgrid reveal">
 <li class="citem shop-item" id="aura-petals">
-<figure class="r3d r3d-aura"><img src="/shop/aura-petals.png" width="440" height="440" alt="Pétales" loading="lazy" decoding="async"></figure>
+<figure class="r3d r3d-aura spin"><img src="/shop/anim/aura-petals.jpg" width="6144" height="256" alt="Pétales" loading="lazy" decoding="async"></figure>
 <div class="ctext"><b>Pétales</b><span class="tag price">3,99 €</span><small>Des pétales qui tombent autour de toi.</small></div>
 <div class="shop-buy"><a class="btn solid small" href="https://buy.stripe.com/00w00lcfQaRo7tD9bLd7q0D" rel="noopener" data-buy>Acheter</a></div>
 </li>
 <li class="citem shop-item" id="aura-sparks">
-<figure class="r3d r3d-aura"><img src="/shop/aura-sparks.png" width="440" height="440" alt="Étincelles" loading="lazy" decoding="async"></figure>
+<figure class="r3d r3d-aura spin"><img src="/shop/anim/aura-sparks.jpg" width="6144" height="256" alt="Étincelles" loading="lazy" decoding="async"></figure>
 <div class="ctext"><b>Étincelles</b><span class="tag price">3,99 €</span><small>Des petites étoiles qui montent.</small></div>
 <div class="shop-buy"><a class="btn solid small" href="https://buy.stripe.com/00w00l93Ef7E8xH2Nnd7q0E" rel="noopener" data-buy>Acheter</a></div>
 </li>
 <li class="citem shop-item" id="aura-fireflies">
-<figure class="r3d r3d-aura"><img src="/shop/aura-fireflies.png" width="440" height="440" alt="Lucioles" loading="lazy" decoding="async"></figure>
+<figure class="r3d r3d-aura spin"><img src="/shop/anim/aura-fireflies.jpg" width="6144" height="256" alt="Lucioles" loading="lazy" decoding="async"></figure>
 <div class="ctext"><b>Lucioles</b><span class="tag price">3,99 €</span><small>Des lueurs qui flottent autour de toi.</small></div>
 <div class="shop-buy"><a class="btn solid small" href="https://buy.stripe.com/5kQbJ393E0cKcNXbjTd7q0F" rel="noopener" data-buy>Acheter</a></div>
 </li>
 <li class="citem shop-item" id="aura-orbit">
-<figure class="r3d r3d-aura"><img src="/shop/aura-orbit.png" width="440" height="440" alt="Orbite" loading="lazy" decoding="async"></figure>
+<figure class="r3d r3d-aura spin"><img src="/shop/anim/aura-orbit.jpg" width="6144" height="256" alt="Orbite" loading="lazy" decoding="async"></figure>
 <div class="ctext"><b>Orbite</b><span class="tag price">3,99 €</span><small>Trois orbes de néon qui tournent comme un atome.</small></div>
 <div class="shop-buy"><a class="btn solid small" href="https://buy.stripe.com/00waEZcfQ3oW7tDcnXd7q0G" rel="noopener" data-buy>Acheter</a></div>
 </li>
 <li class="citem shop-item" id="aura-helix">
-<figure class="r3d r3d-aura"><img src="/shop/aura-helix.png" width="440" height="440" alt="Ondes" loading="lazy" decoding="async"></figure>
+<figure class="r3d r3d-aura spin"><img src="/shop/anim/aura-helix.jpg" width="6144" height="256" alt="Ondes" loading="lazy" decoding="async"></figure>
 <div class="ctext"><b>Ondes</b><span class="tag price">3,99 €</span><small>Des anneaux de néon qui montent autour de toi.</small></div>
 <div class="shop-buy"><a class="btn solid small" href="https://buy.stripe.com/9B64gB4No2kScNXgEdd7q0H" rel="noopener" data-buy>Acheter</a></div>
 </li>
 <li class="citem shop-item" id="aura-runes">
-<figure class="r3d r3d-aura"><img src="/shop/aura-runes.png" width="440" height="440" alt="Runes" loading="lazy" decoding="async"></figure>
+<figure class="r3d r3d-aura spin"><img src="/shop/anim/aura-runes.jpg" width="6144" height="256" alt="Runes" loading="lazy" decoding="async"></figure>
 <div class="ctext"><b>Runes</b><span class="tag price">3,99 €</span><small>Des lettres d&#39;enchantement autour de toi.</small></div>
 <div class="shop-buy"><a class="btn solid small" href="https://buy.stripe.com/28EaEZgw62kS8xH3Rrd7q0I" rel="noopener" data-buy>Acheter</a></div>
 </li>
 <li class="citem shop-item" id="aura-rune_belt">
-<figure class="r3d r3d-aura"><img src="/shop/aura-rune_belt.png" width="440" height="440" alt="Ceinture de runes" loading="lazy" decoding="async"></figure>
+<figure class="r3d r3d-aura spin"><img src="/shop/anim/aura-rune_belt.jpg" width="6144" height="256" alt="Ceinture de runes" loading="lazy" decoding="async"></figure>
 <div class="ctext"><b>Ceinture de runes</b><span class="tag price">3,99 €</span><small>Un anneau de lettres à la taille.</small></div>
 <div class="shop-buy"><a class="btn solid small" href="https://buy.stripe.com/cNi3cx6Vw7Fc29jafPd7q0J" rel="noopener" data-buy>Acheter</a></div>
 </li>
 <li class="citem shop-item" id="aura-cubes">
-<figure class="r3d r3d-aura"><img src="/shop/aura-cubes.png" width="440" height="440" alt="Cubes" loading="lazy" decoding="async"></figure>
+<figure class="r3d r3d-aura spin"><img src="/shop/anim/aura-cubes.jpg" width="6144" height="256" alt="Cubes" loading="lazy" decoding="async"></figure>
 <div class="ctext"><b>Cubes</b><span class="tag price">3,99 €</span><small>Des cubes de lumière qui montent.</small></div>
 <div class="shop-buy"><a class="btn solid small" href="https://buy.stripe.com/eVq00l93E3oWg09fA9d7q0K" rel="noopener" data-buy>Acheter</a></div>
 </li>
@@ -221,47 +257,47 @@
 <h2 class="h3 reveal" id="cat-pets">Compagnons</h2>
 <ul class="cgrid reveal">
 <li class="citem shop-item" id="pet-chat">
-<figure class="r3d r3d-pet"><img src="/shop/pet-chat.png" width="440" height="440" alt="Chaton" loading="lazy" decoding="async"></figure>
+<figure class="r3d r3d-pet spin"><img src="/shop/anim/pet-chat.jpg" width="6144" height="256" alt="Chaton" loading="lazy" decoding="async"></figure>
 <div class="ctext"><b>Chaton</b><span class="tag price">6,99 €</span><small>Un chaton en smoking.</small></div>
 <div class="shop-buy"><a class="btn solid small" href="https://buy.stripe.com/aFa5kF3Jk3oWg09ew5d7q0L" rel="noopener" data-buy>Acheter</a></div>
 </li>
 <li class="citem shop-item" id="pet-renard">
-<figure class="r3d r3d-pet"><img src="/shop/pet-renard.png" width="440" height="440" alt="Renardeau" loading="lazy" decoding="async"></figure>
+<figure class="r3d r3d-pet spin"><img src="/shop/anim/pet-renard.jpg" width="6144" height="256" alt="Renardeau" loading="lazy" decoding="async"></figure>
 <div class="ctext"><b>Renardeau</b><span class="tag price">6,99 €</span><small>Un bébé renard roux.</small></div>
 <div class="shop-buy"><a class="btn solid small" href="https://buy.stripe.com/9B6bJ3djUf7EaFP0Ffd7q0M" rel="noopener" data-buy>Acheter</a></div>
 </li>
 <li class="citem shop-item" id="pet-axolotl">
-<figure class="r3d r3d-pet"><img src="/shop/pet-axolotl.png" width="440" height="440" alt="Axolotl" loading="lazy" decoding="async"></figure>
+<figure class="r3d r3d-pet spin"><img src="/shop/anim/pet-axolotl.jpg" width="6144" height="256" alt="Axolotl" loading="lazy" decoding="async"></figure>
 <div class="ctext"><b>Axolotl</b><span class="tag price">6,99 €</span><small>Un bébé axolotl rose.</small></div>
 <div class="shop-buy"><a class="btn solid small" href="https://buy.stripe.com/28EdRb1Bc2kS9BLcnXd7q0N" rel="noopener" data-buy>Acheter</a></div>
 </li>
 <li class="citem shop-item" id="pet-panda">
-<figure class="r3d r3d-pet"><img src="/shop/pet-panda.png" width="440" height="440" alt="Bébé panda" loading="lazy" decoding="async"></figure>
+<figure class="r3d r3d-pet spin"><img src="/shop/anim/pet-panda.jpg" width="6144" height="256" alt="Bébé panda" loading="lazy" decoding="async"></figure>
 <div class="ctext"><b>Bébé panda</b><span class="tag price">6,99 €</span><small>Une petite boule noire et blanche.</small></div>
 <div class="shop-buy"><a class="btn solid small" href="https://buy.stripe.com/dRm9AV3JkcZw4hrcnXd7q0O" rel="noopener" data-buy>Acheter</a></div>
 </li>
 <li class="citem shop-item" id="pet-perroquet">
-<figure class="r3d r3d-pet"><img src="/shop/pet-perroquet.png" width="440" height="440" alt="Perroquet" loading="lazy" decoding="async"></figure>
+<figure class="r3d r3d-pet spin"><img src="/shop/anim/pet-perroquet.jpg" width="6144" height="256" alt="Perroquet" loading="lazy" decoding="async"></figure>
 <div class="ctext"><b>Perroquet</b><span class="tag price">6,99 €</span><small>Vole à ton épaule.</small></div>
 <div class="shop-buy"><a class="btn solid small" href="https://buy.stripe.com/aFa14penY3oWdS1ew5d7q0P" rel="noopener" data-buy>Acheter</a></div>
 </li>
 <li class="citem shop-item" id="pet-abeille">
-<figure class="r3d r3d-pet"><img src="/shop/pet-abeille.png" width="440" height="440" alt="Abeille" loading="lazy" decoding="async"></figure>
+<figure class="r3d r3d-pet spin"><img src="/shop/anim/pet-abeille.jpg" width="6144" height="256" alt="Abeille" loading="lazy" decoding="async"></figure>
 <div class="ctext"><b>Abeille</b><span class="tag price">6,99 €</span><small>Bourdonne autour de toi.</small></div>
 <div class="shop-buy"><a class="btn solid small" href="https://buy.stripe.com/fZu9AV5Rs7FccNXbjTd7q0Q" rel="noopener" data-buy>Acheter</a></div>
 </li>
 <li class="citem shop-item" id="pet-allay">
-<figure class="r3d r3d-pet"><img src="/shop/pet-allay.png" width="440" height="440" alt="Allay" loading="lazy" decoding="async"></figure>
+<figure class="r3d r3d-pet spin"><img src="/shop/anim/pet-allay.jpg" width="6144" height="256" alt="Allay" loading="lazy" decoding="async"></figure>
 <div class="ctext"><b>Allay</b><span class="tag price">6,99 €</span><small>Te suit en voletant.</small></div>
 <div class="shop-buy"><a class="btn solid small" href="https://buy.stripe.com/4gMaEZ6Vw4t04hr73Dd7q0R" rel="noopener" data-buy>Acheter</a></div>
 </li>
 <li class="citem shop-item" id="pet-ocelot">
-<figure class="r3d r3d-pet"><img src="/shop/pet-ocelot.png" width="440" height="440" alt="Bébé ocelot" loading="lazy" decoding="async"></figure>
+<figure class="r3d r3d-pet spin"><img src="/shop/anim/pet-ocelot.jpg" width="6144" height="256" alt="Bébé ocelot" loading="lazy" decoding="async"></figure>
 <div class="ctext"><b>Bébé ocelot</b><span class="tag price">6,99 €</span><small>Un petit félin tacheté.</small></div>
 <div class="shop-buy"><a class="btn solid small" href="https://buy.stripe.com/fZufZjbbM4t0bJT0Ffd7q0S" rel="noopener" data-buy>Acheter</a></div>
 </li>
 <li class="citem shop-item" id="pet-mini_me">
-<figure class="r3d r3d-pet"><img src="/shop/pet-mini_me.png" width="440" height="440" alt="Mini-moi" loading="lazy" decoding="async"></figure>
+<figure class="r3d r3d-pet spin"><img src="/shop/anim/pet-mini_me.jpg" width="6144" height="256" alt="Mini-moi" loading="lazy" decoding="async"></figure>
 <div class="ctext"><b>Mini-moi</b><span class="tag price">6,99 €</span><small>Une version miniature de toi qui te suit.</small></div>
 <div class="shop-buy"><a class="btn solid small" href="https://buy.stripe.com/5kQ14p93Ee3A4hr73Dd7q0T" rel="noopener" data-buy>Acheter</a></div>
 </li>
