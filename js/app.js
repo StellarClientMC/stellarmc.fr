@@ -1,5 +1,5 @@
 import { stars } from "./stars.js?v=1c12ca37";
-import { player, CAPES } from "./skin3d.js?v=6eff2107";
+import { player, CAPES } from "./skin3d.js?v=6c825488";
 import { turns } from "./turn.js?v=996d2d39";
 document.documentElement.classList.add("js");
 {
@@ -47,6 +47,7 @@ const c = CAPES[t.dataset.thumb];
 if (!c) return;
 t.style.backgroundImage = `url(${c.sheet})`;
 t.style.backgroundSize = c.frames > 1 ? "800% 600%" : "100% 100%";
+if (c.pixel) t.style.imageRendering = "pixelated";
 });
 $$(".capes-live").forEach((box) => {
 const p = players.get($("[data-player]", box));

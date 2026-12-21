@@ -4,7 +4,12 @@ galaxy: { sheet: "/img/cape_galaxy.jpg", frames: 1 },
 trou_noir: { sheet: "/img/cape_trou_noir.jpg", frames: 48 },
 noel: { sheet: "/img/cape_noel.jpg", frames: 48 },
 sakura: { sheet: "/img/cape_sakura.jpg", frames: 48 },
-matrice: { sheet: "/img/cape_matrice.jpg", frames: 48 }
+matrice: { sheet: "/img/cape_matrice.jpg", frames: 48 },
+phare: { sheet: "/img/cape_phare.png", frames: 48, pixel: true },
+feu: { sheet: "/img/cape_feu.png", frames: 48, pixel: true },
+neon: { sheet: "/img/cape_neon.png", frames: 48, pixel: true },
+espace: { sheet: "/img/cape_espace.png", frames: 48, pixel: true },
+sommet: { sheet: "/img/cape_sommet.png", frames: 48, pixel: true }
 };
 const FRAME_MS = 42, COLS = 8, SEAM = .8;
 function el(cls, parent, tag = "div") {
@@ -186,6 +191,7 @@ const rows = Math.ceil(cape.frames / COLS), cols = cape.frames > 1 ? COLS : 1;
 const cw = 10 * S + SEAM, ch = 16 * S + SEAM;
 strips.forEach((s) => {
 s.out.style.backgroundImage = `url(${cape.sheet})`;
+s.out.style.imageRendering = cape.pixel ? "pixelated" : "";
 s.out.style.backgroundSize = `${cols * cw}px ${rows * ch}px`;
 s.off = 0;
 });
