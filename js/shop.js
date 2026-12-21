@@ -70,10 +70,6 @@ if (me) {
 $("[data-name]").textContent = me.name;
 $("[data-face]").textContent = (me.name || "?").slice(0, 1).toUpperCase();
 $("[data-balance]").textContent = nf(me.stellars);
-$$("a[data-buy]").forEach((a) => {
-const url = new URL(a.href);
-if (url.hostname === "buy.stripe.com") { url.searchParams.set("client_reference_id", me.uuid); a.href = url.toString(); }
-});
 }
 }
 const dlg = $("[data-cart]");
@@ -176,6 +172,42 @@ $("[data-logout]").addEventListener("click", async () => {
 await call("logout", {});
 state.me = null;
 paintAccount(); paintCards(); paintCart();
+});
+const who = $("[data-who]");
+const W = {
+fr: { check: "Vérification…", unknown: "Ce pseudo n'existe pas dans Minecraft.", bad: "Un pseudo fait de 3 à 16 lettres, chiffres ou _.", down: "Impossible de vérifier pour l'instant. Réessaie dans un instant.", found: "Trouvé : {n}. Ouverture du paiement…" },
+en: { check: "Checking…", unknown: "This name does not exist in Minecraft.", bad: "A name is 3 to 16 letters, digits or _.", down: "Cannot check right now. Try again in a moment.", found: "Found: {n}. Opening the payment…" },
+es: { check: "Comprobando…", unknown: "Este nombre no existe en Minecraft.", bad: "Un nombre tiene de 3 a 16 letras, cifras o _.", down: "No se puede comprobar ahora. Inténtalo en un momento.", found: "Encontrado: {n}. Abriendo el pago…" },
+de: { check: "Wird geprüft…", unknown: "Diesen Namen gibt es in Minecraft nicht.", bad: "Ein Name hat 3 bis 16 Buchstaben, Ziffern oder _.", down: "Gerade nicht prüfbar. Versuch es gleich noch einmal.", found: "Gefunden: {n}. Zahlung wird geöffnet…" }
+}[lang] || {};
+let buyLink = "";
+$$("a[data-buy]").forEach((a) => a.addEventListener("click", (e) => {
+e.preventDefault();
+buyLink = a.getAttribute("href");
+$("[data-who-pack]").textContent = $(".pack-name b", a.closest(".pack-row")).textContent;
+$("[data-who-name]").value = state.me ? state.me.name : "";
+$("[data-who-msg]").hidden = true;
+who.showModal();
+$("[data-who-name]").focus();
+}));
+$("[data-who-close]").addEventListener("click", () => who.close());
+who.addEventListener("click", (e) => { if (e.target === who) who.close(); });
+$("[data-who-form]").addEventListener("submit", async (e) => {
+e.preventDefault();
+const name = $("[data-who-name]").value.trim(), msg = $("[data-who-msg]"), go = $("[data-who-go]");
+const say = (t, good) => { msg.textContent = t; msg.hidden = false; msg.classList.toggle("good", !!good); };
+if (!/^[A-Za-z0-9_]{3,16}$/.test(name)) return say(W.bad);
+go.disabled = true;
+say(W.check);
+const r = await fetch("/api/shop/player?name=" + encodeURIComponent(name)).then(async (x) => ({ s: x.status, j: await x.json().catch(() => ({})) })).catch(() => ({ s: 0 }));
+go.disabled = false;
+if (r.s === 404) return say(W.unknown);
+if (r.s !== 200 || !/^[0-9a-f]{32}$/.test(r.j.uuid || "")) return say(W.down);
+say(W.found.replace("{n}", r.j.name), true);
+const url = new URL(buyLink);
+if (url.hostname !== "buy.stripe.com") return;
+url.searchParams.set("client_reference_id", r.j.uuid);
+location.href = url.toString();
 });
 async function load() {
 try {

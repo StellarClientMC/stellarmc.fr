@@ -1,15 +1,15 @@
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 export const CAPES = {
-galaxy: { sheet: "/img/cape_galaxy.jpg", frames: 1 },
-trou_noir: { sheet: "/img/cape_trou_noir.jpg", frames: 48 },
-noel: { sheet: "/img/cape_noel.jpg", frames: 48 },
-sakura: { sheet: "/img/cape_sakura.jpg", frames: 48 },
-matrice: { sheet: "/img/cape_matrice.jpg", frames: 48 },
-phare: { sheet: "/img/cape_phare.png", frames: 48, pixel: true },
-feu: { sheet: "/img/cape_feu.png", frames: 48, pixel: true },
-neon: { sheet: "/img/cape_neon.png", frames: 48, pixel: true },
-espace: { sheet: "/img/cape_espace.png", frames: 48, pixel: true },
-sommet: { sheet: "/img/cape_sommet.png", frames: 48, pixel: true }
+galaxy: { sheet: "/img/cape_galaxy.jpg?v=c15ce99d", frames: 1 },
+trou_noir: { sheet: "/img/cape_trou_noir.jpg?v=4d5ebcab", frames: 48 },
+noel: { sheet: "/img/cape_noel.jpg?v=43cce5f3", frames: 48 },
+sakura: { sheet: "/img/cape_sakura.jpg?v=a3cb7143", frames: 48 },
+matrice: { sheet: "/img/cape_matrice.jpg?v=b24f9eb7", frames: 48 },
+phare: { sheet: "/img/cape_phare.png?v=87f4062c", frames: 48, pixel: true },
+feu: { sheet: "/img/cape_feu.png?v=5aaf6023", frames: 48, pixel: true },
+neon: { sheet: "/img/cape_neon.png?v=4f9cb680", frames: 48, pixel: true },
+espace: { sheet: "/img/cape_espace.png?v=93b453e8", frames: 48, pixel: true },
+sommet: { sheet: "/img/cape_sommet.png?v=60574c86", frames: 48, pixel: true }
 };
 const FRAME_MS = 42, COLS = 8, SEAM = .8;
 function el(cls, parent, tag = "div") {
