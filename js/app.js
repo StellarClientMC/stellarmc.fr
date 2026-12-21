@@ -158,32 +158,3 @@ setTimeout(() => { copy.querySelector("span").textContent = said[1]; }, 1800);
 });
 const shopItem = location.hash && document.querySelector(`.shop-item#${CSS.escape(location.hash.slice(1))}`);
 if (shopItem) addEventListener("load", () => shopItem.scrollIntoView({ block: "center", behavior: "instant" }));
-const shopParams = new URLSearchParams(location.search);
-const buyer = (shopParams.get("u") || "").toLowerCase();
-if (/^[0-9a-f]{32}$/.test(buyer)) {
-document.querySelectorAll("a[data-buy]").forEach((a) => {
-const url = new URL(a.href);
-if (url.hostname === "buy.stripe.com") { url.searchParams.set("client_reference_id", buyer); a.href = url.toString(); }
-});
-}
-const thanks = $("[data-thanks]");
-if (thanks && shopParams.has("merci")) thanks.hidden = false;
-const moving = new IntersectionObserver((entries) => {
-for (const e of entries) {
-const fig = e.target;
-const sheet = fig.querySelector(".sheet");
-if (e.isIntersecting && !sheet) {
-const img = new Image();
-img.className = "sheet";
-img.alt = "";
-img.decoding = "async";
-img.onload = () => { if (img.isConnected) fig.classList.add("playing"); };
-img.src = fig.dataset.anim;
-fig.appendChild(img);
-} else if (!e.isIntersecting && sheet) {
-sheet.remove();
-fig.classList.remove("playing");
-}
-}
-}, { rootMargin: "100px" });
-document.querySelectorAll("figure[data-anim]").forEach((f) => moving.observe(f));
