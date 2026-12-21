@@ -116,6 +116,32 @@ if (cine) {
   }, { rootMargin: "100% 0px" }).observe(cine);
 }
 
+// ------------------------------------------------------------------ tabs (the tour of the menu, the cosmetics)
+
+$$("[data-tabs]").forEach((box) => {
+  const tabs = $$(":scope > .tabs [data-tab]", box);
+  const panes = $$(":scope > [data-pane]", box);
+  const pick = (tab, focus) => {
+    for (const t of tabs) { const on = t === tab; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; }
+    for (const p of panes) {
+      const on = p.dataset.pane === tab.dataset.tab;
+      p.hidden = !on;
+      if (on) { p.classList.remove("show"); void p.offsetWidth; p.classList.add("show"); }
+    }
+    if (focus) tab.focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => pick(t));
+    t.addEventListener("keydown", (e) => {
+      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); }
+    });
+  });
+});
+
+// the measured bars fill when they come into view
+$$("[data-w]").forEach((b) => { b.style.setProperty("--w", b.dataset.w + "%"); });
+
 // ------------------------------------------------------------------ appearing on scroll
 
 const seen = new IntersectionObserver((list) => {
