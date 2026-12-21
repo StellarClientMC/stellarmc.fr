@@ -158,13 +158,13 @@ setTimeout(() => { copy.querySelector("span").textContent = said[1]; }, 1800);
 });
 const shopItem = location.hash && document.querySelector(`.shop-item#${CSS.escape(location.hash.slice(1))}`);
 if (shopItem) addEventListener("load", () => shopItem.scrollIntoView({ block: "center", behavior: "instant" }));
-const params = new URLSearchParams(location.search);
-const player = (params.get("u") || "").toLowerCase();
-if (/^[0-9a-f]{32}$/.test(player)) {
+const shopParams = new URLSearchParams(location.search);
+const buyer = (shopParams.get("u") || "").toLowerCase();
+if (/^[0-9a-f]{32}$/.test(buyer)) {
 document.querySelectorAll("a[data-buy]").forEach((a) => {
 const url = new URL(a.href);
-if (url.hostname === "buy.stripe.com") { url.searchParams.set("client_reference_id", player); a.href = url.toString(); }
+if (url.hostname === "buy.stripe.com") { url.searchParams.set("client_reference_id", buyer); a.href = url.toString(); }
 });
 }
 const thanks = $("[data-thanks]");
-if (thanks && params.has("merci")) thanks.hidden = false;
+if (thanks && shopParams.has("merci")) thanks.hidden = false;
