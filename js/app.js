@@ -137,6 +137,9 @@ $$("[data-tabs]").forEach((box) => {
       if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); }
     });
   });
+  // a link to one tab (#ct-wings) opens it
+  const wanted = location.hash && tabs.find((t) => "#" + t.id === location.hash);
+  if (wanted) pick(wanted);
 });
 
 // the measured bars fill when they come into view
