@@ -1,5 +1,5 @@
 import { stars } from "./stars.js?v=1c12ca37";
-import { player, CAPES } from "./skin3d.js?v=444bed5b";
+import { player, CAPES } from "./skin3d.js?v=ddba44b8";
 
 document.documentElement.classList.add("js");
 const $ = (s, r = document) => r.querySelector(s);

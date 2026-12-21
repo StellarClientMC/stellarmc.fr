@@ -11,7 +11,7 @@ export const CAPES = {
   sakura: { sheet: "/img/cape_sakura.jpg", frames: 48 },
   matrice: { sheet: "/img/cape_matrice.jpg", frames: 48 }
 };
-const FRAME_MS = 42, COLS = 8, STRIPS = 16;
+const FRAME_MS = 42, COLS = 8, SEAM = .8;
 
 function el(cls, parent, tag = "div") {
   const d = document.createElement(tag);
@@ -32,8 +32,10 @@ function cuboid(parent, S, w, h, d, u, v, grow = 0) {
     [u + d, v, w, d, W, D, `rotateX(90deg) translateZ(${H / 2}px)`],
     [u + d + w, v, w, d, W, D, `rotateX(-90deg) translateZ(${H / 2}px)`]
   ];
-  for (const [tx, ty, tw, th, fw, fh, tr] of faces) {
+  for (const [tx, ty, tw, th, fw0, fh0, tr] of faces) {
     const f = el("face", box);
+    // a hair larger than the box so that no light shows through the edges
+    const fw = fw0 + SEAM, fh = fh0 + SEAM;
     const sx = fw / tw, sy = fh / th;
     f.style.width = fw + "px";
     f.style.height = fh + "px";
@@ -68,16 +70,24 @@ function textures() {
     for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) { g.fillStyle = fn(x, y); g.fillRect(x, y, 1, 1); }
     return c.toDataURL();
   };
-  const greens = ["#5f9e3a", "#6aab41", "#57923a", "#74b54a", "#4f8a33"];
-  const dirts = ["#866043", "#79553a", "#93694a", "#6b4a32", "#8c6447"];
-  const stones = ["#7d7d7d", "#747474", "#868686", "#6c6c6c", "#8f8f8f"];
-  const pick = (a) => a[Math.floor(rnd() * a.length)];
-  const edge = Array.from({ length: 16 }, () => 2 + Math.floor(rnd() * 3));
+  // the colours of the game's own grass, dirt and stone; mostly the middle tone, a few darker and lighter
+  // pixels, and in stone some darker patches of two or three pixels
+  const tone = (a) => { const r = rnd(); return r < .5 ? a[1] : r < .72 ? a[0] : r < .9 ? a[2] : a[3]; };
+  const greens = ["#5e9d34", "#6fb043", "#80c254", "#4d8a2a"];
+  const dirts = ["#79553a", "#8b6446", "#9a7152", "#5f4129"];
+  const stones = ["#747474", "#7f7f7f", "#8e8e8e", "#626262"];
+  const edge = Array.from({ length: 16 }, () => 3 + Math.floor(rnd() * 2) + (rnd() < .3 ? 1 : 0));
+  const patch = Array.from({ length: 16 }, () => Array.from({ length: 16 }, () => false));
+  for (let n = 0; n < 9; n++) {
+    const px = Math.floor(rnd() * 16), py = Math.floor(rnd() * 16), w = 1 + Math.floor(rnd() * 3);
+    for (let i = 0; i < w; i++) patch[py][(px + i) % 16] = true;
+    if (rnd() < .5) patch[(py + 1) % 16][px] = true;
+  }
   tex = {
-    top: paint(() => pick(greens)),
-    side: paint((x, y) => (y < edge[x] ? pick(greens) : y === edge[x] && rnd() < .4 ? "#4f8a33" : pick(dirts))),
-    dirt: paint(() => pick(dirts)),
-    stone: paint(() => pick(stones))
+    top: paint(() => tone(greens)),
+    side: paint((x, y) => (y < edge[x] ? tone(greens) : y === edge[x] && rnd() < .5 ? greens[3] : tone(dirts))),
+    dirt: paint(() => tone(dirts)),
+    stone: paint((x, y) => (patch[y][x] ? stones[3] : tone(stones)))
   };
   return tex;
 }
@@ -98,7 +108,7 @@ function block(parent, S, x, y, z, kind, open, k = 1) {
   for (const [k, img, tr, light] of faces) {
     if (!open.includes(k)) continue;
     const f = el("bface", box);
-    f.style.width = f.style.height = B + "px";
+    f.style.width = f.style.height = B + SEAM + "px";
     f.style.backgroundImage = `url(${img})`;
     f.style.transform = `translate(-50%, -50%) ${tr}`;
     f.style.filter = `brightness(${light})`;
@@ -166,30 +176,24 @@ export function player(host, opts = {}) {
     const legR = limb(root, S, [-2, 0, 0], [0, 6, 0], [4, 12, 4], [0, 16], [0, 32], .25);
     const legL = limb(root, S, [2, 0, 0], [0, 6, 0], [4, 12, 4], [16, 48], [0, 48], .25);
 
-    // the cape: 10 x 16 x 1, cut in strips hanging one from the other
+    // the cape: one solid 10 x 16 x 1 box hung from the shoulders, as in the game
     const capeRoot = el("part", root);
-    const cw = 10 * S, sh = 16 * S / STRIPS, cd = S;
-    strips = [];
-    let holder = capeRoot;
-    for (let i = 0; i < STRIPS; i++) {
-      const joint = el("part", holder);
-      if (i > 0) joint.style.transform = `translateY(${sh}px)`;
-      const piece = el("part", joint);
-      piece.style.transform = `translateY(${sh / 2}px)`;
-      const face = (w, h, tr, cls) => {
-        const f = el(cls, piece);
-        f.style.width = w + "px"; f.style.height = h + "px";
-        f.style.transform = `translate(-50%, -50%) ${tr}`;
-        return f;
-      };
-      const out = face(cw, sh + .6, `rotateY(180deg) translateZ(${cd / 2}px)`, "cape-out");
-      face(cw, sh + .6, `translateZ(${cd / 2}px)`, "cape-in");
-      face(cd, sh + .6, `rotateY(-90deg) translateZ(${cw / 2}px)`, "cape-edge");
-      face(cd, sh + .6, `rotateY(90deg) translateZ(${cw / 2}px)`, "cape-edge");
-      if (i === STRIPS - 1) face(cw, cd, `rotateX(-90deg) translateZ(${sh / 2}px)`, "cape-edge");
-      strips.push({ joint, out, a: 0 });
-      holder = joint;
-    }
+    const cw = 10 * S, ch = 16 * S, cd = S;
+    const piece = el("part", capeRoot);
+    piece.style.transform = `translateY(${ch / 2}px)`;
+    const face = (w, h, tr, cls) => {
+      const f = el(cls, piece);
+      f.style.width = w + SEAM + "px"; f.style.height = h + SEAM + "px";
+      f.style.transform = `translate(-50%, -50%) ${tr}`;
+      return f;
+    };
+    const out = face(cw, ch, `rotateY(180deg) translateZ(${cd / 2}px)`, "cape-out");
+    face(cw, ch, `translateZ(${cd / 2}px)`, "cape-in");
+    face(cd, ch, `rotateY(-90deg) translateZ(${cw / 2}px)`, "cape-edge");
+    face(cd, ch, `rotateY(90deg) translateZ(${cw / 2}px)`, "cape-edge");
+    face(cw, cd, `rotateX(-90deg) translateZ(${ch / 2}px)`, "cape-edge");
+    face(cw, cd, `rotateX(90deg) translateZ(${ch / 2}px)`, "cape-edge");
+    strips = [{ out }];
     paintCape();
 
     // the island under the feet
@@ -215,18 +219,18 @@ export function player(host, opts = {}) {
 
   function paintCape() {
     const rows = Math.ceil(cape.frames / COLS), cols = cape.frames > 1 ? COLS : 1;
-    const cw = 10 * S, ch = 16 * S, sh = ch / STRIPS;
-    strips.forEach((s, i) => {
+    const cw = 10 * S + SEAM, ch = 16 * S + SEAM;
+    strips.forEach((s) => {
       s.out.style.backgroundImage = `url(${cape.sheet})`;
       s.out.style.backgroundSize = `${cols * cw}px ${rows * ch}px`;
-      s.off = i * sh;
+      s.off = 0;
     });
     shownFrame = -1;
     setFrame(0);
   }
 
   function setFrame(f) {
-    const cw = 10 * S, ch = 16 * S;
+    const cw = 10 * S + SEAM, ch = 16 * S + SEAM;
     const fx = cape.frames > 1 ? (f % COLS) * cw : 0, fy = cape.frames > 1 ? Math.floor(f / COLS) * ch : 0;
     for (const s of strips) s.out.style.backgroundPosition = `${-fx}px ${-(fy + s.off)}px`;
   }
@@ -268,17 +272,11 @@ export function player(host, opts = {}) {
     // the wind in the cape: turning fast lifts it, a new cape makes it fly up, then it settles in waves
     lift += (Math.min(40, turn * .35) - lift) * Math.min(1, dt * 3);
     gust *= Math.pow(.2, dt);
-    const base = 7 + lift + gust;
-    p.capeRoot.style.transform = `translate3d(0, ${-12 * S}px, ${-2.3 * S}px) rotateX(${-base}deg)`;
-    for (let i = 1; i < strips.length; i++) {
-      const k = i / strips.length;
-      const wave = still ? 0 : Math.sin(t * 3.1 - i * .55) * (2.2 + lift * .08 + gust * .12) * k + Math.sin(t * 1.7 - i * .3) * 1.2 * k;
-      const fall = (base - 7) * -.06 * k;
-      const want = wave + fall;
-      const s = strips[i];
-      s.a += (want - s.a) * Math.min(1, dt * 10);
-      s.joint.style.transform = `translateY(${16 * S / STRIPS}px) rotateX(${-s.a}deg)`;
-    }
+    // the whole cape swings from the shoulders, as in the game
+    const sway = still ? 0 : Math.sin(t * 1.9) * 2.2 + Math.sin(t * 3.3) * .8;
+    const side = still ? 0 : Math.sin(t * 1.3) * 1.5;
+    const base = 6 + lift + gust + sway;
+    p.capeRoot.style.transform = `translate3d(0, ${-12 * S}px, ${-2.6 * S}px) rotateX(${-base}deg) rotateZ(${side}deg)`;
     if (cape.frames > 1) {
       const f = still ? 0 : Math.floor(now / FRAME_MS) % cape.frames;
       if (f !== shownFrame) { shownFrame = f; setFrame(f); }
