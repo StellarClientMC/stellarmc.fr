@@ -75,6 +75,17 @@ h3 { font-weight: 650; letter-spacing: -.015em; }
 .links { display: flex; gap: 24px; margin-left: auto; }
 .links a { text-decoration: none; font-size: .92rem; color: rgba(255, 255, 255, .72); transition: color .2s; }
 .links a:hover, .links a[aria-current] { color: #fff; }
+/* the language menu */
+.lang { position: relative; }
+.lang summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line2); color: var(--soft); font-weight: 600; font-size: .85rem; cursor: pointer; user-select: none; transition: color .2s, border-color .2s; }
+.lang summary::-webkit-details-marker { display: none; }
+.lang summary:hover, .lang[open] summary { color: #fff; border-color: rgba(255, 255, 255, .35); }
+.lang .flag { width: 20px; height: 14px; flex: none; border-radius: 3px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .18); }
+.lang a { display: flex !important; align-items: center; gap: 10px; }
+.lang ul { position: absolute; right: 0; top: calc(100% + 8px); min-width: 150px; margin: 0; padding: 6px; list-style: none; border-radius: 14px; background: rgba(16, 14, 24, .96); border: 1px solid var(--line2); box-shadow: 0 20px 50px -20px rgba(0, 0, 0, .9); backdrop-filter: blur(12px); z-index: 50; animation: paneIn .2s var(--ease); }
+.lang a { display: block; padding: 9px 12px; border-radius: 9px; color: var(--soft); text-decoration: none; font-weight: 500; }
+.lang a:hover { background: rgba(255, 255, 255, .07); color: #fff; }
+.lang a[aria-current] { color: #fff; background: rgba(155, 133, 244, .16); }
 .burger { display: none; margin-left: auto; width: 40px; height: 40px; border-radius: 8px; border: 0; background: transparent; cursor: pointer; position: relative; }
 .burger span { position: absolute; left: 10px; right: 10px; height: 2px; background: var(--text); transition: transform .3s var(--ease), top .3s; }
 .burger span:first-child { top: 15px; } .burger span:nth-child(2) { top: 23px; }
@@ -174,7 +185,7 @@ h3 { font-weight: 650; letter-spacing: -.015em; }
 .cape-pick[aria-pressed="true"] { border-color: var(--violet); background: rgba(155, 133, 244, .1); }
 .cape-thumb { width: 40px; height: 64px; border-radius: 4px; background-repeat: no-repeat; background-color: #1b1626; }
 .cape-more { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; padding: 12px 16px 12px 12px; border-radius: 14px; border: 1px dashed var(--line2); }
-.cape-thumb.more { display: grid; place-items: center; background: rgba(255, 255, 255, .05); color: var(--soft); font-size: 1.6rem; font-weight: 300; }
+.cape-thumb.more { display: grid; place-items: center; background: rgba(255, 255, 255, .05); color: var(--soft); font-size: .92rem; font-weight: 600; letter-spacing: -.02em; }
 .cape-txt b { display: block; font-weight: 650; }
 .cape-txt small { display: block; color: var(--muted); font-size: .88rem; line-height: 1.4; }
 
@@ -280,8 +291,12 @@ details[open] .plus::after { transform: rotate(0); }
 /* a capture from the game, in a window */
 .frame { position: relative; border-radius: 14px; overflow: hidden; background: #0d0b16; border: 1px solid var(--line2); box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .9); }
 .frame img { width: 100%; height: auto; }
+/* pictures appear once fully loaded, never line by line */
+.js img.fade { opacity: 0; transition: opacity .45s ease; }
+.js img.fade.ld { opacity: 1; }
 .frame.big { border-radius: 20px; box-shadow: 0 40px 120px -40px rgba(155, 133, 244, .45), 0 30px 80px -30px rgba(0, 0, 0, .9); }
-.showcase { position: relative; z-index: 3; margin-top: -6vh; }
+.showcase { position: relative; z-index: 3; margin-top: 56px; }
+.showcase .wrap { max-width: 1060px; }
 .showcase .frame img { aspect-ratio: 1260 / 600; }
 .pills { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 22px 0 0; padding: 0; }
 .pills li { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); color: var(--soft); font-size: .9rem; }
@@ -434,7 +449,9 @@ img.mod-ico { object-fit: cover; background: rgba(255, 255, 255, .06); box-shado
 }
 @media (max-width: 760px) {
   .links, .nav-dl { display: none; }
-  .burger { display: block; }
+  .burger { display: block; margin-left: 0; }
+  .lang { margin-left: auto; }
+  .nav-in { gap: 10px; }
   .hero { height: auto; min-height: 100svh; padding-bottom: 32px; display: flex; flex-direction: column; }
   .giant { position: relative; top: auto; translate: none; margin-top: 104px; flex-direction: column; align-items: center; gap: 0; font-size: 23vw; line-height: .85; }
   .hero-stage { position: relative; left: auto; top: auto; translate: none; margin: 18px auto 0; width: 100%; height: 440px; }

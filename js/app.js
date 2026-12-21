@@ -2,6 +2,27 @@ import { stars } from "./stars.js?v=1c12ca37";
 import { player, CAPES } from "./skin3d.js?v=ddba44b8";
 
 document.documentElement.classList.add("js");
+
+// ------------------------------------------------------------------ language
+// the choice made in the menu is kept; on a first visit, the browser's language decides
+{
+  const LANGS = ["fr", "en", "es", "de"];
+  const here = document.documentElement.lang;
+  let kept = null;
+  try { kept = localStorage.getItem("lang"); } catch { /* private mode */ }
+  const browser = (navigator.languages || [navigator.language]).map((l) => (l || "").slice(0, 2).toLowerCase()).find((l) => LANGS.includes(l)) || "fr";
+  // a kept choice wins everywhere; without one, only the French pages follow the browser (a shared /en/ link stays English)
+  const wanted = LANGS.includes(kept) ? kept : here === "fr" ? browser : here;
+  if (wanted !== here) {
+    const path = location.pathname.replace(/^\/(en|es|de)(?=\/|$)/, "") || "/";
+    location.replace((wanted === "fr" ? "" : "/" + wanted) + path + location.hash);
+  }
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-lang] a[hreflang]");
+    if (a) try { localStorage.setItem("lang", a.getAttribute("hreflang")); } catch { /* private mode */ }
+  });
+}
+
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -142,6 +163,19 @@ $$("[data-tabs]").forEach((box) => {
   if (wanted) pick(wanted);
 });
 
+// pictures fade in once fully loaded; the hidden tabs load theirs early so a click shows them at once
+for (const img of document.querySelectorAll("img.fade")) {
+  const done = () => img.classList.add("ld");
+  if (img.complete && img.naturalWidth) done(); else { img.addEventListener("load", done, { once: true }); img.addEventListener("error", done, { once: true }); }
+}
+addEventListener("load", () => setTimeout(() => {
+  for (const img of document.querySelectorAll("[data-pane] img[loading=lazy]")) img.loading = "eager";
+}, 1200), { once: true });
+
+// the language menu closes when clicking elsewhere
+const langBox = document.querySelector("[data-lang]");
+if (langBox) document.addEventListener("click", (e) => { if (!langBox.contains(e.target)) langBox.open = false; });
+
 // the measured bars fill when they come into view
 $$("[data-w]").forEach((b) => { b.style.setProperty("--w", b.dataset.w + "%"); });
 
@@ -158,7 +192,8 @@ const copy = $("[data-copy]");
 if (copy) copy.addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText($("[data-hash]").textContent.trim());
-    copy.querySelector("span").textContent = "Copié";
-    setTimeout(() => { copy.querySelector("span").textContent = "Copier"; }, 1800);
+    const said = { fr: ["Copié", "Copier"], en: ["Copied", "Copy"], es: ["Copiado", "Copiar"], de: ["Kopiert", "Kopieren"] }[document.documentElement.lang] || ["Copié", "Copier"];
+    copy.querySelector("span").textContent = said[0];
+    setTimeout(() => { copy.querySelector("span").textContent = said[1]; }, 1800);
   } catch { /* the text stays selectable */ }
 });
