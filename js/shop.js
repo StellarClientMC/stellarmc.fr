@@ -4,10 +4,10 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const API = "/api/shop/";
 const lang = document.documentElement.lang;
 const T = {
-fr: { add: "Ajouter au panier", inCart: "Dans le panier", owned: "Possédé", remove: "Retirer", ends: "Nouvelles promos dans {d}", days: "{n} j", hours: "{n} h", signIn: "Ouvre la boutique depuis le jeu pour payer ton panier.", missing: "Il te manque {n} Stellars. Achète un pack juste au-dessus.", done: "C'est à toi ! Tes cosmétiques sont déjà dans le client.", ownedErr: "Tu as déjà un de ces cosmétiques : il a été retiré du panier.", expired: "Ce lien a déjà servi ou a expiré : rouvre la boutique depuis le jeu.", error: "Le paiement n'a pas pu se faire. Réessaie dans un instant.", pay: "Payer en Stellars" },
-en: { add: "Add to cart", inCart: "In your cart", owned: "Owned", remove: "Remove", ends: "New deals in {d}", days: "{n} d", hours: "{n} h", signIn: "Open the shop from the game to pay for your cart.", missing: "You need {n} more Stellars. Get a pack just above.", done: "It's yours! Your cosmetics are already in the client.", ownedErr: "You already own one of these cosmetics: it was taken out of the cart.", expired: "This link was already used or has expired: open the shop again from the game.", error: "The payment could not go through. Try again in a moment.", pay: "Pay with Stellars" },
-es: { add: "Añadir al carrito", inCart: "En el carrito", owned: "Tuyo", remove: "Quitar", ends: "Nuevas ofertas en {d}", days: "{n} d", hours: "{n} h", signIn: "Abre la tienda desde el juego para pagar tu carrito.", missing: "Te faltan {n} Stellars. Compra un pack justo arriba.", done: "¡Es tuyo! Tus cosméticos ya están en el cliente.", ownedErr: "Ya tienes uno de estos cosméticos: se ha quitado del carrito.", expired: "Este enlace ya se usó o ha caducado: vuelve a abrir la tienda desde el juego.", error: "No se pudo hacer el pago. Inténtalo de nuevo en un momento.", pay: "Pagar con Stellars" },
-de: { add: "In den Warenkorb", inCart: "Im Warenkorb", owned: "Gehört dir", remove: "Entfernen", ends: "Neue Angebote in {d}", days: "{n} T", hours: "{n} Std", signIn: "Öffne den Shop im Spiel, um deinen Warenkorb zu bezahlen.", missing: "Dir fehlen {n} Stellars. Hol dir oben ein Paket.", done: "Gehört dir! Deine Kosmetik ist schon im Client.", ownedErr: "Du besitzt schon eine dieser Kosmetiken: sie wurde aus dem Warenkorb genommen.", expired: "Dieser Link wurde schon benutzt oder ist abgelaufen: öffne den Shop erneut im Spiel.", error: "Die Zahlung hat nicht geklappt. Versuch es gleich noch einmal.", pay: "Mit Stellars bezahlen" }
+fr: { add: "Ajouter au panier", inCart: "Dans le panier", owned: "Possédé", remove: "Retirer", ends: "Nouvelles promos dans {d}", days: "{n} j", hours: "{n} h", signIn: "Ouvre la boutique depuis le jeu pour payer ton panier.", missing: "Il te manque {n} Stellars. Achète un pack juste au-dessus.", done: "C'est à toi ! Tes cosmétiques sont déjà dans le client.", ownedErr: "Tu as déjà un de ces cosmétiques : il a été retiré du panier.", expired: "Ce lien a déjà servi ou a expiré : rouvre la boutique depuis le jeu.", error: "Le paiement n'a pas pu se faire. Réessaie dans un instant.", pay: "Payer en Stellars", down: "La boutique ne répond pas pour l'instant. Réessaie dans un moment : rien n'a été payé.", signedOut: "Ta connexion a expiré. Rouvre la boutique depuis le jeu pour te reconnecter.", slow: "Doucement : attends quelques secondes avant de réessayer." },
+en: { add: "Add to cart", inCart: "In your cart", owned: "Owned", remove: "Remove", ends: "New deals in {d}", days: "{n} d", hours: "{n} h", signIn: "Open the shop from the game to pay for your cart.", missing: "You need {n} more Stellars. Get a pack just above.", done: "It's yours! Your cosmetics are already in the client.", ownedErr: "You already own one of these cosmetics: it was taken out of the cart.", expired: "This link was already used or has expired: open the shop again from the game.", error: "The payment could not go through. Try again in a moment.", pay: "Pay with Stellars", down: "The shop is not answering right now. Try again in a moment: nothing was paid.", signedOut: "Your sign-in has expired. Open the shop again from the game to sign back in.", slow: "Easy: wait a few seconds before trying again." },
+es: { add: "Añadir al carrito", inCart: "En el carrito", owned: "Tuyo", remove: "Quitar", ends: "Nuevas ofertas en {d}", days: "{n} d", hours: "{n} h", signIn: "Abre la tienda desde el juego para pagar tu carrito.", missing: "Te faltan {n} Stellars. Compra un pack justo arriba.", done: "¡Es tuyo! Tus cosméticos ya están en el cliente.", ownedErr: "Ya tienes uno de estos cosméticos: se ha quitado del carrito.", expired: "Este enlace ya se usó o ha caducado: vuelve a abrir la tienda desde el juego.", error: "No se pudo hacer el pago. Inténtalo de nuevo en un momento.", pay: "Pagar con Stellars", down: "La tienda no responde ahora mismo. Inténtalo en un momento: no se ha pagado nada.", signedOut: "Tu sesión ha caducado. Vuelve a abrir la tienda desde el juego para conectarte.", slow: "Tranquilo: espera unos segundos antes de volver a intentarlo." },
+de: { add: "In den Warenkorb", inCart: "Im Warenkorb", owned: "Gehört dir", remove: "Entfernen", ends: "Neue Angebote in {d}", days: "{n} T", hours: "{n} Std", signIn: "Öffne den Shop im Spiel, um deinen Warenkorb zu bezahlen.", missing: "Dir fehlen {n} Stellars. Hol dir oben ein Paket.", done: "Gehört dir! Deine Kosmetik ist schon im Client.", ownedErr: "Du besitzt schon eine dieser Kosmetiken: sie wurde aus dem Warenkorb genommen.", expired: "Dieser Link wurde schon benutzt oder ist abgelaufen: öffne den Shop erneut im Spiel.", error: "Die Zahlung hat nicht geklappt. Versuch es gleich noch einmal.", pay: "Mit Stellars bezahlen", down: "Der Shop antwortet gerade nicht. Versuch es gleich noch einmal: es wurde nichts bezahlt.", signedOut: "Deine Anmeldung ist abgelaufen. Öffne den Shop erneut im Spiel, um dich wieder anzumelden.", slow: "Langsam: warte ein paar Sekunden, bevor du es noch einmal versuchst." }
 }[lang] || {};
 const t = (k, v = {}) => (T[k] || k).replace(/\{(\w+)\}/g, (m, n) => v[n] ?? m);
 const nf = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
@@ -62,13 +62,45 @@ const left = Math.max(0, state.ends - Date.now()), d = Math.floor(left / 8640000
 $("[data-ends]").textContent = t("ends", { d: (d ? t("days", { n: d }) + " " : "") + t("hours", { n: h }) });
 bindAdd(list);
 }
+let faceFor = "";
+async function showFace(me) {
+const el = $("[data-face]");
+if (faceFor === me.uuid + me.face) return;
+faceFor = me.uuid + me.face;
+el.classList.remove("photo");
+el.textContent = (me.name || "?").slice(0, 1).toUpperCase();
+try {
+const r = await fetch(`/api/shop/face?u=${me.uuid}&t=${me.face || 0}`, { credentials: "same-origin" });
+if (!r.ok) return;
+const kind = r.headers.get("x-face");
+const img = await createImageBitmap(await r.blob());
+const c = document.createElement("canvas");
+c.width = c.height = 64;
+const g = c.getContext("2d");
+g.imageSmoothingEnabled = kind === "photo";
+if (kind === "skin") {
+if (img.width < 64 || img.height < 32) return;
+g.drawImage(img, 8, 8, 8, 8, 0, 0, 64, 64);
+g.drawImage(img, 40, 8, 8, 8, 0, 0, 64, 64);
+} else g.drawImage(img, 0, 0, 64, 64);
+el.textContent = "";
+el.classList.toggle("photo", kind === "photo");
+el.appendChild(c);
+} catch {   }
+}
+function accAlert(text, info) {
+const a = $("[data-acc-alert]");
+a.textContent = text || "";
+a.hidden = !text;
+a.classList.toggle("info", !!info);
+}
 function paintAccount() {
 const me = state.me;
 $("[data-out]").hidden = !!me;
 $("[data-in]").hidden = !me;
 if (me) {
 $("[data-name]").textContent = me.name;
-$("[data-face]").textContent = (me.name || "?").slice(0, 1).toUpperCase();
+showFace(me);
 $("[data-balance]").textContent = nf(me.stellars);
 }
 }
@@ -166,8 +198,9 @@ await load();
 paintCart(t("ownedErr"));
 } else if (r.s === 401) {
 state.me = null;
-paintAccount(); paintCart(t("signIn"));
-} else paintCart(t("error"));
+paintAccount(); paintCart(t("signIn")); accAlert(t("signedOut"), true);
+} else if (r.s === 429) paintCart(t("slow"));
+else paintCart(t("error"));
 });
 $("[data-logout]").addEventListener("click", async () => {
 await call("logout", {});
@@ -211,10 +244,13 @@ url.searchParams.set("client_reference_id", r.j.uuid);
 location.href = url.toString();
 });
 async function load() {
+let ok = false;
 try {
 const r = await call("state");
-if (r.s === 200 && r.j && r.j.items) state = r.j;
+if (r.s === 200 && r.j && r.j.items) { state = r.j; ok = true; }
 } catch {   }
+if (!ok) { accAlert(t("down")); state.me = null; }
+else if ($("[data-acc-alert]").textContent === t("down")) accAlert("");
 paintAccount(); paintCards(); paintDeals(); paintCart();
 }
 (async () => {
@@ -222,7 +258,7 @@ const code = /^#c=([A-Za-z0-9_-]{30,40})$/.exec(location.hash);
 if (code) {
 history.replaceState(null, "", location.pathname + location.search);
 const r = await call("login", { code: code[1] }).catch(() => ({ s: 0 }));
-if (r.s !== 200) { const m = $("[data-cart-msg]"); m.textContent = t("expired"); m.hidden = false; paintCart(t("expired")); }
+if (r.s !== 200) accAlert(r.s === 0 || r.s >= 500 ? t("down") : t("expired"));
 }
 if (new URLSearchParams(location.search).has("merci")) $("[data-thanks]").hidden = false;
 await load();
