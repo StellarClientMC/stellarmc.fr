@@ -9,7 +9,19 @@ let kept = null;
 try { kept = localStorage.getItem("lang"); } catch {   }
 const browser = (navigator.languages || [navigator.language]).map((l) => (l || "").slice(0, 2).toLowerCase()).find((l) => LANGS.includes(l)) || "fr";
 const wanted = LANGS.includes(kept) ? kept : here === "fr" ? browser : here;
-if (wanted !== here) {
+const lost = document.querySelector(".lost");
+if (lost) {
+const said = {
+en: ["Lost in space.", "This page doesn't exist, or not any more.", "Back to the home page"],
+es: ["Perdido en el espacio.", "Esta página no existe, o ya no existe.", "Volver al inicio"],
+de: ["Verloren im Weltall.", "Diese Seite gibt es nicht oder nicht mehr.", "Zurück zur Startseite"]
+}[wanted];
+if (said) {
+["h1", ".lede", ".btn"].forEach((s, i) => { lost.querySelector(s).textContent = said[i]; });
+lost.querySelector(".btn").href = "/" + wanted + "/";
+document.title = said[0].slice(0, -1) + " · Stellar Client";
+}
+} else if (wanted !== here) {
 const path = location.pathname.replace(/^\/(en|es|de)(?=\/|$)/, "") || "/";
 location.replace((wanted === "fr" ? "" : "/" + wanted) + path + location.hash);
 }
