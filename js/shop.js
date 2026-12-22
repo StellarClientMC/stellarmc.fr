@@ -28,7 +28,7 @@ const turnOf = (id) => { const c = card(id); const t = c && $("[data-film] img, 
 const priceOf = (id) => (state.items[id] ? state.items[id].price : Number(($("[data-price]", card(id) || document) || {}).textContent?.replace(/\s/g, "")) || 0);
 function paintCards() {
 const owned = new Set(state.me ? state.me.owned : []);
-for (const c of cards) {
+for (const c of $$("[data-item]")) {
 const id = c.dataset.item, it = state.items[id];
 if (it) {
 $("[data-price]", c).textContent = nf(it.price);
@@ -53,6 +53,7 @@ if (!state.deals.length) return;
 list.replaceChildren(...state.deals.map((id) => card(id)).filter(Boolean).map((c) => {
 const copy = c.cloneNode(true);
 copy.removeAttribute("id");
+$$("[data-bound]", copy).forEach((b) => delete b.dataset.bound);
 $$("[data-film]", copy).forEach((t) => { delete t.dataset.live; t.classList.remove("on", "turning"); $$("video", t).forEach((v) => v.remove()); });
 return copy;
 }));

@@ -197,7 +197,7 @@ setTimeout(() => { copy.querySelector("span").textContent = said[1]; }, 1800);
 } catch {   }
 });
 turns();
-if ($("[data-shop]")) import("./shop.js?v=a4b8b262");
+if ($("[data-shop]")) import("./shop.js?v=47f2c09d");
 const moving = new IntersectionObserver((entries) => {
 for (const e of entries) {
 const fig = e.target;
