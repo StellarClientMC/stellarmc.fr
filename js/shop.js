@@ -186,10 +186,13 @@ const pay = $("[data-cart-pay]");
 pay.disabled = true;
 const r = await call("buy", { items: cart });
 if (r.s === 200) {
+const bought = [...cart], before = state.me.stellars;
 state.me.stellars = r.j.stellars;
 state.me.owned = r.j.owned;
 cart = [];
 paintAccount(); paintCards(); paintCart(t("done"), true);
+dlg.close();
+reveal(bought, before, r.j.stellars);
 } else if (r.s === 402) {
 if (state.me) state.me.stellars = r.j.stellars;
 paintAccount(); paintCart();
@@ -265,3 +268,118 @@ await load();
 if (code) $("#stellars").scrollIntoView({ block: "start" });
 })();
 paintCart();
+const U = {
+fr: { kicker: "Débloqué", many: "{n} cosmétiques", note: "Déjà dans ton client : ouvre la garde-robe pour le porter.", go: "Génial !", left: "Solde" },
+en: { kicker: "Unlocked", many: "{n} cosmetics", note: "Already in your client: open the wardrobe to wear it.", go: "Awesome!", left: "Balance" },
+es: { kicker: "Desbloqueado", many: "{n} cosméticos", note: "Ya está en tu cliente: abre el armario para ponértelo.", go: "¡Genial!", left: "Saldo" },
+de: { kicker: "Freigeschaltet", many: "{n} Kosmetiken", note: "Schon in deinem Client: öffne die Garderobe, um es zu tragen.", go: "Super!", left: "Guthaben" }
+}[lang] || {};
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function reveal(ids, before, after) {
+if (!ids.length) return;
+const shown = ids.slice(0, 3);
+const box = document.createElement("div");
+box.className = "unlock" + (calm ? " calm" : "");
+box.setAttribute("role", "dialog");
+box.setAttribute("aria-modal", "true");
+box.setAttribute("aria-labelledby", "unlock-title");
+const art = shown.map((id, k) => {
+const film = card(id) && $("[data-film]", card(id));
+const src = film ? film.dataset.spin || film.dataset.film : "";
+const poster = turnOf(id);
+return `<figure class="unlock-item" style="--k:${k};--n:${shown.length}">
+<span class="unlock-halo"></span>
+${src && !calm ? `<video muted loop playsinline autoplay preload="auto" poster="${poster}" src="${src}"></video>` : `<img src="${poster}" alt="">`}
+</figure>`;
+}).join("");
+const title = ids.length === 1 ? nameOf(ids[0]) : (U.many || "{n}").replace("{n}", ids.length);
+box.innerHTML = `
+<div class="unlock-bg"></div>
+<div class="unlock-rays"></div>
+<canvas class="unlock-sparks"></canvas>
+<div class="unlock-stage">
+<div class="unlock-items">${art}</div>
+<p class="unlock-kicker">${U.kicker}</p>
+<h2 id="unlock-title">${title.replace(/[<>&]/g, "")}</h2>
+<p class="unlock-bal"><span>${U.left}</span> <img src="/img/stellar.svg?v=9ae7293a" alt="" width="22" height="22"> <b data-count>${nf(before)}</b></p>
+<p class="unlock-note">${U.note}</p>
+<button type="button" class="btn unlock-go">${U.go}</button>
+</div>`;
+document.body.appendChild(box);
+document.documentElement.classList.add("unlocking");
+const go = $(".unlock-go", box);
+const close = () => {
+box.classList.add("out");
+document.removeEventListener("keydown", key);
+setTimeout(() => { box.remove(); document.documentElement.classList.remove("unlocking"); }, 380);
+const first = card(ids[0]);
+if (first) { first.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" }); first.classList.add("just-owned"); setTimeout(() => first.classList.remove("just-owned"), 2200); }
+};
+const key = (e) => { if (e.key === "Escape") close(); };
+document.addEventListener("keydown", key);
+go.addEventListener("click", close);
+$(".unlock-bg", box).addEventListener("click", close);
+requestAnimationFrame(() => { box.classList.add("in"); setTimeout(() => go.focus({ preventScroll: true }), 900); });
+const out = $("[data-count]", box);
+setTimeout(() => {
+const t0 = performance.now(), d = calm ? 1 : 900;
+const step = (now) => {
+const p = Math.min(1, (now - t0) / d), e = 1 - Math.pow(1 - p, 3);
+out.textContent = nf(Math.round(before + (after - before) * e));
+if (p < 1) requestAnimationFrame(step);
+};
+requestAnimationFrame(step);
+}, 1100);
+if (!calm) sparks($(".unlock-sparks", box));
+}
+function sparks(cv) {
+const dpr = Math.min(2, devicePixelRatio || 1);
+const size = () => { cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; };
+size();
+const g = cv.getContext("2d");
+const cols = ["#b9a6ff", "#8f74ff", "#7fe7ff", "#ffffff", "#d7c9ff"];
+const P = [];
+const burst = (n, speed) => {
+const cx = cv.width / 2, cy = cv.height * 0.4;
+for (let i = 0; i < n; i++) {
+const a = Math.random() * Math.PI * 2, v = (0.35 + Math.random()) * speed * dpr;
+P.push({ x: cx, y: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 1.5 * dpr, r: (1.5 + Math.random() * 3.5) * dpr, c: cols[i % cols.length], life: 1, fade: 0.006 + Math.random() * 0.01, spin: Math.random() * 6 });
+}
+};
+setTimeout(() => burst(130, 9), 650);
+setTimeout(() => burst(50, 5), 900);
+let alive = true, last = performance.now();
+const star = (x, y, r, rot) => {
+g.beginPath();
+for (let k = 0; k < 8; k++) {
+const rr = k % 2 ? r * 0.38 : r, a = rot + (k * Math.PI) / 4;
+g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr);
+}
+g.closePath();
+g.fill();
+};
+const frame = (now) => {
+if (!alive || !cv.isConnected) return;
+const dt = Math.min(3, (now - last) / 16.7);
+last = now;
+g.clearRect(0, 0, cv.width, cv.height);
+if (Math.random() < 0.25 * dt) P.push({ x: Math.random() * cv.width, y: cv.height + 10, vx: 0, vy: -(0.6 + Math.random()) * dpr, r: (1 + Math.random() * 2) * dpr, c: cols[(Math.random() * cols.length) | 0], life: 0.8, fade: 0.003, spin: 0 });
+for (let i = P.length - 1; i >= 0; i--) {
+const q = P[i];
+q.x += q.vx * dt; q.y += q.vy * dt;
+q.vx *= 0.985; q.vy = q.vy * 0.985 + 0.06 * dpr * dt * (q.fade > 0.004 ? 1 : -0.2);
+q.life -= q.fade * dt;
+q.spin += 0.05 * dt;
+if (q.life <= 0) { P.splice(i, 1); continue; }
+g.globalAlpha = Math.max(0, q.life);
+g.fillStyle = q.c;
+g.shadowColor = q.c;
+g.shadowBlur = 12 * dpr;
+star(q.x, q.y, q.r, q.spin);
+}
+g.globalAlpha = 1;
+requestAnimationFrame(frame);
+};
+requestAnimationFrame(frame);
+addEventListener("resize", size);
+}
