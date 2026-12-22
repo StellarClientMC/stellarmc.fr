@@ -1,5 +1,5 @@
 import { stars } from "./stars.js?v=1c12ca37";
-import { player, CAPES } from "./skin3d.js?v=6c878b09";
+import { player, CAPES } from "./skin3d.js?v=c0a356c5";
 import { turns } from "./turn.js?v=f3827c11";
 document.documentElement.classList.add("js");
 {

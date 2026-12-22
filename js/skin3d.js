@@ -8,7 +8,7 @@ matrice: { sheet: "/img/cape_matrice.jpg?v=b24f9eb7", frames: 48 },
 phare: { sheet: "/img/cape_phare.png?v=87f4062c", frames: 48, pixel: true },
 feu: { sheet: "/img/cape_feu.png?v=5aaf6023", frames: 48, pixel: true },
 neon: { sheet: "/img/cape_neon.png?v=4f9cb680", frames: 48, pixel: true },
-espace: { sheet: "/img/cape_espace.png?v=93b453e8", frames: 48, pixel: true },
+eruption: { sheet: "/img/cape_eruption.png?v=b934a560", frames: 48, pixel: true },
 sommet: { sheet: "/img/cape_sommet.png?v=60574c86", frames: 48, pixel: true }
 };
 const FRAME_MS = 42, COLS = 8, SEAM = .8;
