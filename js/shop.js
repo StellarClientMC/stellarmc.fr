@@ -24,7 +24,10 @@ return { s: r.status, j };
 const cards = $$("[data-item][id]");
 const card = (id) => cards.find((c) => c.dataset.item === id);
 const nameOf = (id) => { const c = card(id); return c ? $(".sitem-txt b", c).textContent : id; };
-const turnOf = (id) => { const c = card(id); const t = c && $("[data-film] img, .r3d img", c); return t ? t.currentSrc || t.src : ""; };
+const own = (u) => {
+try { const a = new URL(u, location.origin); return a.origin === location.origin && a.pathname.startsWith("/shop/") ? a.href : ""; } catch { return ""; }
+};
+const turnOf = (id) => { const c = card(id); const t = c && $("[data-film] img, .r3d img", c); return t ? own(t.currentSrc || t.src) : ""; };
 const priceOf = (id) => (state.items[id] ? state.items[id].price : Number(($("[data-price]", card(id) || document) || {}).textContent?.replace(/\s/g, "")) || 0);
 function paintCards() {
 const owned = new Set(state.me ? state.me.owned : []);
@@ -315,26 +318,42 @@ box.setAttribute("aria-modal", "true");
 box.setAttribute("aria-labelledby", "unlock-title");
 const art = shown.map((id, k) => {
 const film = card(id) && $("[data-film]", card(id));
-const src = film ? film.dataset.spin || film.dataset.film : "";
+const src = film ? own(film.dataset.spin || film.dataset.film) : "";
 const poster = turnOf(id);
-return `<figure class="unlock-item" style="--k:${k};--n:${shown.length}">
-<span class="unlock-halo"></span>
-${src && !calm ? `<video muted loop playsinline autoplay preload="auto" poster="${poster}" src="${src}"></video>` : `<img src="${poster}" alt="">`}
-</figure>`;
-}).join("");
+const fig = document.createElement("figure"), halo = document.createElement("span");
+fig.className = "unlock-item";
+fig.style.setProperty("--k", k);
+halo.className = "unlock-halo";
+let pic;
+if (src && !calm) {
+pic = document.createElement("video");
+pic.muted = pic.loop = pic.playsInline = pic.autoplay = true;
+pic.preload = "auto";
+if (poster) pic.poster = poster;
+pic.src = src;
+} else {
+pic = document.createElement("img");
+pic.alt = "";
+if (poster) pic.src = poster;
+}
+fig.append(halo, pic);
+return fig;
+});
 const title = ids.length === 1 ? nameOf(ids[0]) : (U.many || "{n}").replace("{n}", ids.length);
 box.innerHTML = `
 <div class="unlock-bg"></div>
 <div class="unlock-rays"></div>
 <canvas class="unlock-sparks"></canvas>
 <div class="unlock-stage">
-<div class="unlock-items">${art}</div>
-<p class="unlock-kicker">${U.kicker}</p>
-<h2 id="unlock-title">${title.replace(/[<>&]/g, "")}</h2>
-<p class="unlock-bal"><span>${U.left}</span> <img src="/img/stellar.svg?v=9ae7293a" alt="" width="22" height="22"> <b data-count>${nf(before)}</b></p>
-<p class="unlock-note">${U.note}</p>
-<button type="button" class="btn unlock-go">${U.go}</button>
+<div class="unlock-items"></div>
+<p class="unlock-kicker"></p>
+<h2 id="unlock-title"></h2>
+<p class="unlock-bal"><span></span> <img src="/img/stellar.svg?v=9ae7293a" alt="" width="22" height="22"> <b data-count></b></p>
+<p class="unlock-note"></p>
+<button type="button" class="btn unlock-go"></button>
 </div>`;
+$(".unlock-items", box).append(...art);
+for (const [where, text] of [[".unlock-kicker", U.kicker], ["#unlock-title", title], [".unlock-bal span", U.left], ["[data-count]", nf(before)], [".unlock-note", U.note], [".unlock-go", U.go]]) $(where, box).textContent = text;
 document.body.appendChild(box);
 document.documentElement.classList.add("unlocking");
 const go = $(".unlock-go", box);
