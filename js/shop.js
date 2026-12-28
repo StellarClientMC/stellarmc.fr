@@ -289,14 +289,12 @@ if (!ok) { accAlert(t("down")); state.me = null; }
 else if ($("[data-acc-alert]").textContent === t("down")) accAlert("");
 paintAccount(); paintCards(); paintDeals(); paintCart();
 }
-const fromReview = () => { try { return Date.now() - JSON.parse(localStorage.getItem("stellar-review") || "{}").at < 15 * 60000; } catch { return false; } };
 (async () => {
 const code = /^#c=([A-Za-z0-9_-]{30,40})$/.exec(location.hash);
 if (code) {
 history.replaceState(null, "", location.pathname + location.search);
 const r = await call("login", { code: code[1] }).catch(() => ({ s: 0 }));
 if (r.s !== 200) accAlert(r.s === 0 || r.s >= 500 ? t("down") : t("expired"));
-else if (fromReview()) return location.replace((lang === "fr" ? "/" : "/" + lang + "/") + "#mon-avis");
 }
 if (new URLSearchParams(location.search).has("merci")) $("[data-thanks]").hidden = false;
 await load();
