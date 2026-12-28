@@ -2,15 +2,15 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const lang = document.documentElement.lang;
 const T = {
-fr: { none: "Aucun avis pour l'instant. Laisse le premier.", rate: "Note : {n} sur 5", waiting: "En attente. Ton avis sera visible sur le site une fois validé.", public: "Ton avis est en ligne. Si tu le modifies, il devra être validé à nouveau.", refused: "Ton avis n'a pas été retenu. Tu peux le modifier et le renvoyer.", stars: "Choisis une note.", short: "Écris au moins 10 caractères.", long: "Ton texte est trop long : 280 caractères au maximum.", link: "Les liens et les adresses ne sont pas acceptés.", code: "Le code et les balises ne sont pas acceptés.", slow: "Doucement : attends une minute avant de réessayer.", down: "Le serveur ne répond pas pour l'instant. Réessaie dans un moment.", kept: "Le serveur ne répond pas, ton avis n'est pas parti. Ton texte est toujours là : réessaie dans un moment.", signedOut: "Ta connexion a expiré. Ton texte est gardé, reconnecte-toi pour l'envoyer.", gone: "Ton avis est supprimé. Il peut encore s'afficher quelques minutes.", sending: "Envoi…", send: "Envoyer" },
-en: { none: "No reviews yet. Leave the first one.", rate: "Rating: {n} out of 5", waiting: "Waiting. Your review will show on the site once approved.", public: "Your review is online. If you edit it, it will need to be approved again.", refused: "Your review was not accepted. You can edit it and send it again.", stars: "Choose a rating.", short: "Write at least 10 characters.", long: "Your text is too long: 280 characters at most.", link: "Links and addresses are not accepted.", code: "Code and tags are not accepted.", slow: "Easy: wait a minute before trying again.", down: "The server is not answering right now. Try again in a moment.", kept: "The server is not answering, your review was not sent. Your text is still here: try again in a moment.", signedOut: "Your sign-in has expired. Your text is kept, sign in again to send it.", gone: "Your review is deleted. It may still show for a few minutes.", sending: "Sending…", send: "Send" },
-es: { none: "Todavía no hay opiniones. Deja la primera.", rate: "Nota: {n} de 5", waiting: "Pendiente. Tu opinión se verá en la web cuando se apruebe.", public: "Tu opinión está publicada. Si la cambias, habrá que aprobarla de nuevo.", refused: "Tu opinión no se ha aceptado. Puedes cambiarla y enviarla otra vez.", stars: "Elige una nota.", short: "Escribe al menos 10 caracteres.", long: "Tu texto es demasiado largo: 280 caracteres como máximo.", link: "No se aceptan enlaces ni direcciones.", code: "No se aceptan código ni etiquetas.", slow: "Tranquilo: espera un minuto antes de volver a intentarlo.", down: "El servidor no responde ahora mismo. Inténtalo en un momento.", kept: "El servidor no responde y tu opinión no se ha enviado. Tu texto sigue aquí: inténtalo en un momento.", signedOut: "Tu sesión ha caducado. Tu texto está guardado, conéctate otra vez para enviarlo.", gone: "Tu opinión se ha borrado. Puede seguir viéndose unos minutos.", sending: "Enviando…", send: "Enviar" },
-de: { none: "Noch keine Meinungen. Schreib die erste.", rate: "Bewertung: {n} von 5", waiting: "Wartet auf Freigabe. Danach ist deine Meinung auf der Website zu sehen.", public: "Deine Meinung ist online. Wenn du sie änderst, muss sie neu freigegeben werden.", refused: "Deine Meinung wurde nicht angenommen. Du kannst sie ändern und noch einmal senden.", stars: "Wähle eine Bewertung.", short: "Schreib mindestens 10 Zeichen.", long: "Dein Text ist zu lang: höchstens 280 Zeichen.", link: "Links und Adressen sind nicht erlaubt.", code: "Code und Tags sind nicht erlaubt.", slow: "Langsam: warte eine Minute, bevor du es noch einmal versuchst.", down: "Der Server antwortet gerade nicht. Versuch es gleich noch einmal.", kept: "Der Server antwortet nicht, deine Meinung wurde nicht gesendet. Dein Text ist noch da: versuch es gleich noch einmal.", signedOut: "Deine Anmeldung ist abgelaufen. Dein Text bleibt gespeichert, melde dich neu an, um ihn zu senden.", gone: "Deine Meinung ist gelöscht. Sie kann noch ein paar Minuten zu sehen sein.", sending: "Wird gesendet…", send: "Senden" }
+fr: { none: "Aucun avis pour l'instant. Laisse le premier.", rate: "Note : {n} sur 5", waiting: "En attente. Ton avis sera visible sur le site une fois validé.", public: "Ton avis est en ligne.", refused: "Ton avis n'a pas été retenu. Tu peux le modifier et le renvoyer.", stars: "Choisis une note.", short: "Écris au moins 10 caractères.", long: "Ton texte est trop long : 280 caractères au maximum.", words: "Un mot ne passe pas. Enlève les insultes et les mots crus, puis renvoie ton avis.", link: "Les liens, les adresses et les numéros ne sont pas acceptés.", code: "Le code et les balises ne sont pas acceptés.", slow: "Doucement : attends une minute avant de réessayer.", down: "Le serveur ne répond pas pour l'instant. Réessaie dans un moment.", kept: "Le serveur ne répond pas, ton avis n'est pas parti. Ton texte est toujours là : réessaie dans un moment.", signedOut: "Ta connexion a expiré. Ton texte est gardé, reconnecte-toi pour l'envoyer.", gone: "Ton avis est supprimé. Il peut encore s'afficher une minute.", sending: "Envoi…", send: "Envoyer" },
+en: { none: "No reviews yet. Leave the first one.", rate: "Rating: {n} out of 5", waiting: "Waiting. Your review will show on the site once approved.", public: "Your review is online.", refused: "Your review was not accepted. You can edit it and send it again.", stars: "Choose a rating.", short: "Write at least 10 characters.", long: "Your text is too long: 280 characters at most.", words: "A word is not allowed. Remove insults and crude words, then send your review again.", link: "Links, addresses and phone numbers are not accepted.", code: "Code and tags are not accepted.", slow: "Easy: wait a minute before trying again.", down: "The server is not answering right now. Try again in a moment.", kept: "The server is not answering, your review was not sent. Your text is still here: try again in a moment.", signedOut: "Your sign-in has expired. Your text is kept, sign in again to send it.", gone: "Your review is deleted. It may still show for a minute.", sending: "Sending…", send: "Send" },
+es: { none: "Todavía no hay opiniones. Deja la primera.", rate: "Nota: {n} de 5", waiting: "Pendiente. Tu opinión se verá en la web cuando se apruebe.", public: "Tu opinión está publicada.", refused: "Tu opinión no se ha aceptado. Puedes cambiarla y enviarla otra vez.", stars: "Elige una nota.", short: "Escribe al menos 10 caracteres.", long: "Tu texto es demasiado largo: 280 caracteres como máximo.", words: "Hay una palabra que no se permite. Quita los insultos y las palabrotas y envía tu opinión otra vez.", link: "No se aceptan enlaces, direcciones ni números de teléfono.", code: "No se aceptan código ni etiquetas.", slow: "Tranquilo: espera un minuto antes de volver a intentarlo.", down: "El servidor no responde ahora mismo. Inténtalo en un momento.", kept: "El servidor no responde y tu opinión no se ha enviado. Tu texto sigue aquí: inténtalo en un momento.", signedOut: "Tu sesión ha caducado. Tu texto está guardado, conéctate otra vez para enviarlo.", gone: "Tu opinión se ha borrado. Puede seguir viéndose un minuto.", sending: "Enviando…", send: "Enviar" },
+de: { none: "Noch keine Meinungen. Schreib die erste.", rate: "Bewertung: {n} von 5", waiting: "Wartet auf Freigabe. Danach ist deine Meinung auf der Website zu sehen.", public: "Deine Meinung ist online.", refused: "Deine Meinung wurde nicht angenommen. Du kannst sie ändern und noch einmal senden.", stars: "Wähle eine Bewertung.", short: "Schreib mindestens 10 Zeichen.", long: "Dein Text ist zu lang: höchstens 280 Zeichen.", words: "Ein Wort ist nicht erlaubt. Entferne Beleidigungen und derbe Wörter und sende deine Meinung noch einmal.", link: "Links, Adressen und Telefonnummern sind nicht erlaubt.", code: "Code und Tags sind nicht erlaubt.", slow: "Langsam: warte eine Minute, bevor du es noch einmal versuchst.", down: "Der Server antwortet gerade nicht. Versuch es gleich noch einmal.", kept: "Der Server antwortet nicht, deine Meinung wurde nicht gesendet. Dein Text ist noch da: versuch es gleich noch einmal.", signedOut: "Deine Anmeldung ist abgelaufen. Dein Text bleibt gespeichert, melde dich neu an, um ihn zu senden.", gone: "Deine Meinung ist gelöscht. Sie kann noch eine Minute zu sehen sein.", sending: "Wird gesendet…", send: "Senden" }
 }[lang] || {};
 const t = (k, n) => (T[k] || k).replace("{n}", n);
 async function call(p, body) {
 try {
-const r = await fetch("/api/shop/" + p, { credentials: "same-origin", signal: AbortSignal.timeout(15000), ...(body === undefined ? {} : { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }) });
+const r = await fetch("/api/shop/" + p, { credentials: "same-origin", cache: "no-store", signal: AbortSignal.timeout(15000), ...(body === undefined ? {} : { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }) });
 return { s: r.status, j: await r.json() };
 } catch {
 return { s: 0, j: {} };
@@ -51,9 +51,10 @@ const valid = (r) => r && typeof r.name === "string" && typeof r.text === "strin
 const SHOWN = 3;
 const list = $("[data-rv-list]"), more = $("[data-rv-more]"), lede = $("[data-rv-lede]");
 let pool = [], seen = new Set();
+let own = null, me = "";
 try { seen = new Set(JSON.parse(sessionStorage.getItem("stellar-seen") || "[]")); } catch {   }
-function draw() {
-const order = pool.map((r) => [seen.has(r.name) + Math.random(), r]).sort((a, b) => a[0] - b[0]).map((x) => x[1]).slice(0, SHOWN);
+function draw(first) {
+const order = pool.map((r) => [r.name === first ? -1 : seen.has(r.name) + Math.random(), r]).sort((a, b) => a[0] - b[0]).map((x) => x[1]).slice(0, SHOWN);
 if (order.some((r) => seen.has(r.name))) seen = new Set();
 order.forEach((r) => seen.add(r.name));
 try { sessionStorage.setItem("stellar-seen", JSON.stringify([...seen])); } catch {   }
@@ -75,10 +76,11 @@ o.disconnect();
 const r = await call("reviews");
 if (r.s !== 200 || !Array.isArray(r.j.list)) return;
 pool = r.j.list.filter(valid);
-draw();
+if (own && own.state === "public" && !pool.some((o) => o.name === own.name)) pool.unshift(own);
+draw(me);
 }, { rootMargin: "800px 0px" }).observe($("[data-reviews]"));
 const dlg = $("[data-rv]"), form = $("form", dlg), text = $("[data-rv-text]"), sendBtn = $("[data-rv-send]"), msg = $("[data-rv-msg]");
-let own = null, me = "", asked = 0;
+let asked = 0;
 function say(words, good = false) {
 msg.textContent = words || "";
 msg.classList.toggle("good", good);
@@ -154,10 +156,11 @@ sendBtn.textContent = t("send");
 if (r.s === 200 && valid(r.j.review)) {
 own = r.j.review;
 forget();
+if (own.state === "public") { pool.unshift(own); draw(me); }
 mine();
 $("[data-rv-edit]").focus();
 } else if (r.s === 401) signIn(t("signedOut"));
-else if (r.s === 400 && ["stars", "short", "long", "link", "code"].includes(r.j.error)) { say(t(r.j.error)); text.focus(); }
+else if (r.s === 400 && ["stars", "short", "long", "link", "code", "words"].includes(r.j.error)) { say(t(r.j.error)); text.focus(); }
 else say(t(r.s === 413 ? "long" : r.s === 429 ? "slow" : "kept"));
 });
 $("[data-rv-cancel]").addEventListener("click", mine);
