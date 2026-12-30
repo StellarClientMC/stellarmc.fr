@@ -21,7 +21,7 @@ if (said) {
 lost.querySelector(".btn").href = "/" + wanted + "/";
 document.title = said[0].slice(0, -1) + " · Stellar Client";
 }
-} else if (wanted !== here) {
+} else if (wanted !== here && !/bot|crawl|spider|slurp|google-|bingpreview/i.test(navigator.userAgent)) {
 const path = location.pathname.replace(/^\/(en|es|de)(?=\/|$)/, "") || "/";
 location.replace((wanted === "fr" ? "" : "/" + wanted) + path + location.hash);
 }
